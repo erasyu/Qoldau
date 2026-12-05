@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Qoldau — help finds the right hands",
+    "description": "AI matching of volunteers to help requests by skills, district and time — with an explanation for every match."
+  },
+  "nav": {
+    "request": "Need help",
+    "volunteer": "Become a volunteer",
+    "board": "Request board",
+    "people": "Volunteers",
+    "how": "How it works",
+    "jury": "For judges"
+  },
+  "hero": {
+    "brand": "Qoldau",
+    "headline": "Help finds the right hands",
+    "sub": "Describe what you need in your own words — AI matches Almaty volunteers by skills, district and time, and explains why each person fits.",
+    "ctaPrimary": "Post a request",
+    "ctaSecondary": "I volunteer"
+  },
+  "trust": {
+    "title": "Built for trust",
+    "items": {
+      "explain": {
+        "title": "Explainable matches",
+        "text": "Every candidate comes with a short why: skill, district, time, rating."
+      },
+      "local": {
+        "title": "Local to Almaty",
+        "text": "City districts, QyzPU students, and neighbourhood volunteers."
+      },
+      "urgent": {
+        "title": "Urgent first",
+        "text": "Critical requests rise to the top of the queue automatically."
+      },
+      "langs": {
+        "title": "Four languages",
+        "text": "RU · KK · EN · TR — for the city, the university, and mentors from Turkey."
+      }
+    }
+  },
+  "how": {
+    "title": "Three steps",
+    "s1": {
+      "title": "Write freely",
+      "text": "Like a chat: “tomorrow morning in Alatau, take grandma to the clinic, urgent”."
+    },
+    "s2": {
+      "title": "AI parses the ask",
+      "text": "Help type, urgency, district, time window — no long forms."
+    },
+    "s3": {
+      "title": "Pick a person",
+      "text": "Top matches with reasons. Accept — mark done when finished."
+    }
+  },
+  "request": {
+    "title": "New help request",
+    "subtitle": "Write however you like. We parse the text and find people nearby.",
+    "name": "Your name",
+    "contact": "Contact (phone or Telegram)",
+    "text": "What do you need?",
+    "placeholder": "Example: Need someone tomorrow morning in Alatau to take grandma to the doctor, urgent…",
+    "submit": "Parse and match",
+    "parsing": "Parsing your request…",
+    "parsed": "How we understood it",
+    "category": "Type",
+    "urgency": "Urgency",
+    "district": "District",
+    "time": "Time",
+    "confidence": "Confidence",
+    "matches": "Matching volunteers",
+    "why": "Why this person",
+    "accept": "Invite",
+    "accepted": "Invite accepted",
+    "demo": "Demo Mode — jury scenario",
+    "stepMatched": "Matched",
+    "stepAccepted": "Accepted",
+    "stepProgress": "In progress",
+    "stepDone": "Done",
+    "acceptedWith": "Invited: {name}",
+    "startHelp": "Start helping",
+    "inProgress": "Volunteer is on the way / on site",
+    "markDone": "Mark as done",
+    "doneTitle": "Help delivered",
+    "doneBody": "Cycle closed: request → match → confirm → done. That is trust in action.",
+    "noDistrict": "Not specified",
+    "sourceRule": "local parser",
+    "sourceGroq": "Groq",
+    "sourceGemini": "Gemini"
+  },
+  "volunteer": {
+    "title": "Become a volunteer",
+    "subtitle": "A few minutes — and you join Almaty’s help network.",
+    "name": "Name",
+    "district": "District",
+    "skills": "Skills",
+    "availability": "When you’re free",
+    "bio": "Short bio",
+    "telegram": "Telegram",
+    "submit": "Join",
+    "success": "Profile created. Thank you — you’re in the matching pool."
+  },
+  "board": {
+    "title": "Open requests",
+    "subtitle": "Urgent ones first. Tap to see matches.",
+    "empty": "Quiet for now. Post the first request.",
+    "open": "Open",
+    "matched": "Has candidates"
+  },
+  "people": {
+    "title": "Volunteer network",
+    "subtitle": "Verified people nearby. Ready to help.",
+    "done": "done",
+    "verified": "verified"
+  },
+  "footer": {
+    "line": "Tech QyzPU Niğde Hack · Case 4 · AI and Social Solutions",
+    "telegram": "Telegram bot"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Try again.",
+    "back": "Back"
+  },
+  "jury": {
+    "title": "For judges and mentors",
+    "lead": "Case 4 · AI volunteer matching with explained fits. One full help cycle — in a minute.",
+    "problemTitle": "Problem",
+    "problemBody": "Help requests drown in chats and groups. People don’t know whom to ask. Volunteers with the right skills and time never see the request. Help arrives late even when people are nearby.",
+    "aiTitle": "Where AI lives (not CRUD)",
+    "ai1": "Free text → slots: help type, urgency, Almaty district, time window.",
+    "ai2": "Explainable scoring: skill · district · time · trust + urgency boost.",
+    "ai3": "Human ‘why’ in RU/KK/EN/TR. Gemini optional; demo is stable without a key.",
+    "demoTitle": "Live demo",
+    "demo1": "Open /request → Demo Mode",
+    "demo2": "Show slot parse and score bars",
+    "demo3": "Invite → In progress → Done",
+    "demo4": "Switch to TR for mentors from Turkey",
+    "cta": "Launch Demo Mode",
+    "ethicsTitle": "Ethics and trust",
+    "ethicsBody": "Matches are transparent. Urgent first. Critical medical cases go to 103 services, not volunteers alone. Verification and statuses reduce random matches.",
+    "nextTitle": "After the hackathon",
+    "nextBody": "Pilot with QyzPU volunteer club + Almaty NGOs, district Telegram channels, Supabase free instead of memory store, post-help ratings."
+  }
+}

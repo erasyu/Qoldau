@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "title": "Qoldau — yardım doğru ellere ulaşır",
+    "description": "Beceri, semt ve zamana göre gönüllüleri AI ile eşleştirir — her eşleşmeyi açıklar."
+  },
+  "nav": {
+    "request": "Yardım lazım",
+    "volunteer": "Gönüllü ol",
+    "board": "Talepler",
+    "people": "Gönüllüler",
+    "how": "Nasıl çalışır",
+    "jury": "Jüri için"
+  },
+  "hero": {
+    "brand": "Qoldau",
+    "headline": "Yardım doğru ellere ulaşır",
+    "sub": "İhtiyacınızı kendi cümlelerinizle yazın — AI Almatı’daki gönüllüleri beceri, semt ve zamana göre eşleştirir ve nedenini açıklar.",
+    "ctaPrimary": "Talep oluştur",
+    "ctaSecondary": "Gönüllüyüm"
+  },
+  "trust": {
+    "title": "Güven için tasarlandı",
+    "items": {
+      "explain": {
+        "title": "Açıklanabilir eşleşme",
+        "text": "Her aday kısa bir ‘neden’ ile gelir: beceri, semt, zaman, puan."
+      },
+      "local": {
+        "title": "Almatı’ya özel",
+        "text": "Şehir semtleri, QyzPU öğrencileri ve mahalle gönüllüleri."
+      },
+      "urgent": {
+        "title": "Acil önce",
+        "text": "Kritik talepler kuyrukta otomatik yükselir."
+      },
+      "langs": {
+        "title": "Dört dil",
+        "text": "RU · KK · EN · TR — şehir, üniversite ve Türkiye’den mentorlar için."
+      }
+    }
+  },
+  "how": {
+    "title": "Üç adım",
+    "s1": {
+      "title": "Serbest yazın",
+      "text": "Sohbet gibi: “yarın sabah Alatau’da büyükannemi kliniğe götürecek biri, acil”."
+    },
+    "s2": {
+      "title": "AI talebi çözer",
+      "text": "Yardım türü, aciliyet, semt, zaman — uzun form yok."
+    },
+    "s3": {
+      "title": "Kişiyi seçin",
+      "text": "Nedenleriyle en iyi eşleşmeler. Kabul edin — bitince tamamlayın."
+    }
+  },
+  "request": {
+    "title": "Yeni yardım talebi",
+    "subtitle": "Nasıl isterseniz yazın. Metni çözer, yakındaki insanları buluruz.",
+    "name": "Adınız",
+    "contact": "İletişim (telefon veya Telegram)",
+    "text": "Neye ihtiyacınız var?",
+    "placeholder": "Örnek: Yarın sabah Alatau’da büyükannemi doktora götürecek biri lazım, acil…",
+    "submit": "Çöz ve eşleştir",
+    "parsing": "Talep çözülüyor…",
+    "parsed": "Talebi nasıl anladık",
+    "category": "Tür",
+    "urgency": "Aciliyet",
+    "district": "Semt",
+    "time": "Zaman",
+    "confidence": "Güven",
+    "matches": "Uygun gönüllüler",
+    "why": "Neden bu kişi",
+    "accept": "Davet et",
+    "accepted": "Davet kabul edildi",
+    "demo": "Demo Mode — jüri senaryosu",
+    "stepMatched": "Eşleşti",
+    "stepAccepted": "Kabul",
+    "stepProgress": "Devam ediyor",
+    "stepDone": "Bitti",
+    "acceptedWith": "Davet edilen: {name}",
+    "startHelp": "Yardımı başlat",
+    "inProgress": "Gönüllü yolda / yerinde",
+    "markDone": "Tamamlandı işaretle",
+    "doneTitle": "Yardım ulaştı",
+    "doneBody": "Döngü kapandı: talep → eşleşme → onay → bitti. Güven böyle görünür.",
+    "noDistrict": "Belirtilmedi",
+    "sourceRule": "yerel çözümleyici",
+    "sourceGroq": "Groq",
+    "sourceGemini": "Gemini"
+  },
+  "volunteer": {
+    "title": "Gönüllü ol",
+    "subtitle": "Birkaç dakika — Almatı yardım ağına katılın.",
+    "name": "Ad",
+    "district": "Semt",
+    "skills": "Beceriler",
+    "availability": "Ne zaman müsaitsiniz",
+    "bio": "Kısa bio",
+    "telegram": "Telegram",
+    "submit": "Katıl",
+    "success": "Profil oluşturuldu. Teşekkürler — eşleştirme havuzundasınız."
+  },
+  "board": {
+    "title": "Açık talepler",
+    "subtitle": "Aciller üstte. Eşleşmeyi görmek için dokunun.",
+    "empty": "Şimdilik sessiz. İlk talebi siz oluşturun.",
+    "open": "Açık",
+    "matched": "Aday var"
+  },
+  "people": {
+    "title": "Gönüllü ağı",
+    "subtitle": "Yakındaki doğrulanmış insanlar. Yardıma hazır.",
+    "done": "iş",
+    "verified": "doğrulanmış"
+  },
+  "footer": {
+    "line": "Tech QyzPU Niğde Hack · Vaka 4 · AI and Social Solutions",
+    "telegram": "Telegram botu"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "error": "Bir şey ters gitti. Tekrar deneyin.",
+    "back": "Geri"
+  },
+  "jury": {
+    "title": "Jüri ve mentorlar için",
+    "lead": "Vaka 4 · Açıklamalı AI gönüllü eşleştirme. Bir dakikada tam yardım döngüsü.",
+    "problemTitle": "Sorun",
+    "problemBody": "Yardım talepleri sohbetlerde kayboluyor. İhtiyaç sahibi kime gideceğini bilmiyor. Doğru beceri ve zamana sahip gönüllü talebi görmüyor. İnsanlar yakında olsa da yardım gecikiyor.",
+    "aiTitle": "AI nerede (CRUD değil)",
+    "ai1": "Serbest metin → slotlar: yardım türü, aciliyet, Almatı semti, zaman.",
+    "ai2": "Açıklanabilir skor: beceri · semt · zaman · güven + aciliyet.",
+    "ai3": "İnsanca ‘neden’ RU/KK/EN/TR. Gemini isteğe bağlı; anahtarsız demo stabil.",
+    "demoTitle": "Canlı demo",
+    "demo1": "/request → Demo Mode",
+    "demo2": "Slot parse ve score bars",
+    "demo3": "Davet → Devam ediyor → Bitti",
+    "demo4": "Türkiye’den mentorlar için TR",
+    "cta": "Demo Mode başlat",
+    "ethicsTitle": "Etik ve güven",
+    "ethicsBody": "Eşleşmeler şeffaf. Acil önce. Kritik tıbbi durumlar 103’e. Doğrulama ve durumlar rastgele eşleşmeyi azaltır.",
+    "nextTitle": "Hackathon sonrası",
+    "nextBody": "QyzPU gönüllü kulübü + Almatı STK pilotu, semt Telegram, Supabase free, yardım sonrası puan."
+  }
+}
