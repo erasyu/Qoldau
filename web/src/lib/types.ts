@@ -72,6 +72,10 @@ export interface HelpRequest {
   contact?: string;
   parsed: ParsedRequest;
   assignedVolunteerId?: string;
+  /** One-time proof QR for volunteer to scan after help */
+  verifyToken?: string;
+  verifiedAt?: string;
+  verifiedByName?: string;
 }
 
 export interface MatchReason {

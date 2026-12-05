@@ -1,8 +1,9 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BadgeCheck, Loader2, Sparkles } from "lucide-react";
+import { ProofQr } from "@/components/proof-qr";
 import { ScoreBars } from "@/components/score-bars";
 import { CATEGORY_META, URGENCY_META } from "@/lib/categories";
 import { DISTRICTS } from "@/lib/districts";
@@ -89,7 +90,7 @@ export function RequestForm() {
     });
     if (res.ok) {
       const data = (await res.json()) as { request: HelpRequest };
-      setRequest(data.request);
+      setRequest((prev) => ({ ...(prev ?? data.request), ...data.request }));
       setStatus(data.request.status);
     }
   }
@@ -98,6 +99,26 @@ export function RequestForm() {
   const assigned = matches.find(
     (m) => m.volunteer.id === request?.assignedVolunteerId,
   );
+
+  const proofUrl = useMemo(() => {
+    if (!request?.verifyToken || typeof window === "undefined") return null;
+    return `${window.location.origin}/${locale}/verify/${request.verifyToken}`;
+  }, [request?.verifyToken, locale]);
+
+  // Poll until volunteer scans QR and confirms
+  useEffect(() => {
+    if (!request?.id || status !== "in_progress" || !request.verifyToken) return;
+    const timer = setInterval(async () => {
+      const res = await fetch(`/api/requests/${request.id}`);
+      if (!res.ok) return;
+      const data = (await res.json()) as { request: HelpRequest };
+      if (data.request.status === "done" || data.request.verifiedAt) {
+        setRequest(data.request);
+        setStatus(data.request.status);
+      }
+    }, 2500);
+    return () => clearInterval(timer);
+  }, [request?.id, request?.verifyToken, status]);
 
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2">
@@ -325,16 +346,19 @@ export function RequestForm() {
           </div>
         )}
 
-        {status === "in_progress" && (
+        {status === "in_progress" && proofUrl && (
           <div className="rounded-[16px] border border-accent/40 bg-accent/10 p-4">
-            <p className="text-sm font-medium">{t("inProgress")}</p>
-            <button
-              type="button"
-              onClick={() => patchStatus("done")}
-              className="mt-3 rounded-[10px] bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground"
-            >
-              {t("markDone")}
-            </button>
+            <p className="font-display text-base font-semibold">{t("proofTitle")}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t("proofBody")}</p>
+            <div className="mt-4">
+              <ProofQr url={proofUrl} />
+            </div>
+            <p className="mt-3 break-all text-center text-[11px] text-muted-foreground">
+              {proofUrl}
+            </p>
+            <p className="mt-3 text-center text-xs text-muted-foreground">
+              {t("proofWait")}
+            </p>
           </div>
         )}
 
@@ -344,6 +368,11 @@ export function RequestForm() {
               {t("doneTitle")}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">{t("doneBody")}</p>
+            {request?.verifiedByName && (
+              <p className="mt-2 text-sm font-medium text-primary">
+                {t("verifiedBy", { name: request.verifiedByName })}
+              </p>
+            )}
           </div>
         )}
       </div>

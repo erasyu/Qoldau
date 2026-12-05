@@ -123,7 +123,40 @@ export function updateRequest(
   const store = db();
   const idx = store.requests.findIndex((r) => r.id === id);
   if (idx < 0) return null;
-  store.requests[idx] = { ...store.requests[idx], ...patch };
+  const next = { ...store.requests[idx], ...patch };
+  // When help starts, issue QR token for post-work volunteer scan
+  if (
+    patch.status === "in_progress" &&
+    !next.verifyToken
+  ) {
+    next.verifyToken = uid("vfy").replace(/^vfy-/, "");
+  }
+  store.requests[idx] = next;
+  persist(store);
+  return store.requests[idx];
+}
+
+export function getRequestByVerifyToken(token: string) {
+  const t = token.trim();
+  if (!t) return null;
+  return db().requests.find((r) => r.verifyToken === t) ?? null;
+}
+
+export function verifyRequestByToken(
+  token: string,
+  verifiedByName: string,
+): HelpRequest | null {
+  const store = db();
+  const idx = store.requests.findIndex((r) => r.verifyToken === token.trim());
+  if (idx < 0) return null;
+  const current = store.requests[idx];
+  if (current.verifiedAt) return current;
+  store.requests[idx] = {
+    ...current,
+    status: "done",
+    verifiedAt: new Date().toISOString(),
+    verifiedByName: verifiedByName.trim() || "Volunteer",
+  };
   persist(store);
   return store.requests[idx];
 }
