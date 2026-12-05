@@ -6,10 +6,10 @@
 |---|---|---|---|---|
 | Русский | `Qoldau-pitch.pptx` | `Qoldau-pitch.pdf` | `qoldau-film-30s.mp4` | `qoldau-film-30s-silent.mp4` |
 | Қазақша | `Qoldau-pitch-kk.pptx` | `Qoldau-pitch-kk.pdf` | `qoldau-film-30s-kk.mp4` | `qoldau-film-30s-kk-silent.mp4` |
-| English | `Qoldau-pitch-en.pptx` | `Qoldau-pitch-en.pdf` | — (используй RU / silent EN) | `qoldau-film-30s-en-silent.mp4` |
-| Türkçe | `Qoldau-pitch-tr.pptx` | `Qoldau-pitch-tr.pdf` | — (используй RU) | — |
+| English | `Qoldau-pitch-en.pptx` | `Qoldau-pitch-en.pdf` | `qoldau-film-30s-en.mp4` | `qoldau-film-30s-en-silent.mp4` |
+| Türkçe | `Qoldau-pitch-tr.pptx` | `Qoldau-pitch-tr.pdf` | `qoldau-film-30s-tr.mp4` | `qoldau-film-30s-tr-silent.mp4` |
 
-На сцене основной фильм: **русский** `qoldau-film-30s.mp4`. EN/TR озвучки фильма пока нет — слайды на всех 4 языках готовы.
+На сцене основной фильм: **русский** `qoldau-film-30s.mp4`. В фильме нет голоса: звук одинаковый, на языки переведены надписи.
 
 ## Как открыть
 
