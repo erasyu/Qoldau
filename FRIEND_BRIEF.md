@@ -14,7 +14,7 @@
    - настройка телефона / eGov
    - урок / перевод для студента
 2. Стилизовать весь UI под `DESIGN.md`, но смелее по art direction (не шаблон SaaS).
-3. Проработать состояния: loading / empty / error / success на request, board, people, admin.
+3. Проработать состояния: loading / empty / error / success на request, board, people, verify.
 4. Сохранить 4 языка (строки в `web/messages/*.json` — новые ключи добавляй во все 4 файла).
 5. Не трогай секреты. `.env.local` тебе не нужен для чистого UI; для проверки логики попроси тимлида `start.bat` или моки.
 
@@ -25,7 +25,7 @@
 
 ### Не ломай
 - Demo Mode flow: parse → match → accept → in progress → done
-- API routes `/api/match`, `/api/contacts`, Telegram allowlist
+- API routes `/api/match`, `/api/verify`, Telegram allowlist
 - i18n routing `/ru|/kk|/en|/tr`
 
 ## Как сдать

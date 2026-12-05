@@ -10,7 +10,6 @@
     "people": "Еріктілер",
     "how": "Қалай жұмыс істейді",
     "jury": "Қазыларға",
-    "admin": "Админ",
     "report": "Есеп"
   },
   "report": {
@@ -21,7 +20,7 @@
     "doneTitle": "Жасалды",
     "d1": "Web RU/KK/EN/TR + Demo Mode + Invite→Done толық цикл",
     "d2": "AI parse (Groq) + түсіндірілетін матч + score bars",
-    "d3": "Telegram-бот allowlist және рөл админ панелі",
+    "d3": "Telegram-бот allowlist + көмек QR-верификациясы",
     "d4": "Шұғыл тақта, еріктілер желісі, Алматы/ҚызПУ seed",
     "d5": "start.bat / stop.bat — сайт пен бот бірге",
     "d6": "Этика 103 + қазылар беті + осы есеп",
@@ -162,28 +161,6 @@
     "doneTitle": "Верификация өтті",
     "doneBody": "Рақмет. Клиент сұраныстың жабылғанын көреді.",
     "verified": "Расталды"
-  },
-  "admin": {
-    "title": "Админ · рөлдер мен қолжетімділік",
-    "subtitle": "Жоба контактілері және Telegram allowlist. @Erasyu — иесі.",
-    "loginHint": "Админ PIN енгізіңіз (жергілікті әдепкі: qoldau).",
-    "pin": "PIN",
-    "enter": "Кіру",
-    "badPin": "PIN қате",
-    "error": "Жүктеу қатесі",
-    "addTitle": "Контакт қосу",
-    "name": "Аты",
-    "telegram": "Telegram",
-    "role": "Рөл",
-    "tgAllowed": "Telegram-ботты рұқсат ету",
-    "note": "Жазба",
-    "add": "Қосу",
-    "addFail": "Қосылмады (бар немесе қате)",
-    "listTitle": "Контактілер",
-    "tgOn": "TG қосулы",
-    "tgOff": "TG өшірулі",
-    "remove": "Жою",
-    "keepOwner": "@Erasyu жоюға болмайды"
   },
   "jury": {
     "title": "Қазылар мен менторларға",

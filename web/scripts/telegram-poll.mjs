@@ -1,6 +1,6 @@
 /**
  * Local Telegram long-polling — talks to local Next API.
- * Allowlist: only contacts with telegramAllowed in admin panel.
+ * Allowlist: seed contacts with telegramAllowed.
  */
 import { Bot } from "grammy";
 import { loadEnvLocal } from "./load-env.mjs";
@@ -28,12 +28,10 @@ async function gate(ctx) {
       "Нужен публичный @username в Telegram, чтобы пройти allowlist Qoldau.",
     );
   } else if (data.reason === "blocked") {
-    await ctx.reply(
-      "Ваш аккаунт в списке, но Telegram-доступ выключен. Админ: /admin на сайте.",
-    );
+    await ctx.reply("Ваш аккаунт в списке, но Telegram-доступ выключен.");
   } else {
     await ctx.reply(
-      `Доступ закрыт. Разрешённые аккаунты добавляет админ (@Erasyu) в панели:\n${base}/ru/admin`,
+      "Доступ закрыт. Нужен аккаунт из allowlist Qoldau (команда проекта).",
     );
   }
   return null;

@@ -43,9 +43,6 @@ export function SiteHeader() {
           <Link href="/jury" className="hover:text-foreground transition-colors">
             {t("jury")}
           </Link>
-          <Link href="/admin" className="hover:text-foreground transition-colors">
-            {t("admin")}
-          </Link>
           <Link href="/report" className="hover:text-foreground transition-colors">
             {t("report")}
           </Link>

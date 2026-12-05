@@ -16,8 +16,8 @@ Qoldau принимает свободный текст → AI разбирае�
 - Explainable match + score bars
 - Доска срочных запросов + карточка матча
 - Сеть волонтёров (seed Алматы / ҚызПУ / ментор TR)
-- Telegram-бот с allowlist (@Erasyu админ)
-- Админ-панель ролей и контактов (`/admin`, PIN)
+- Telegram-бот с allowlist (@Erasyu)
+- QR-верификация помощи: клиент показывает → волонтёр сканирует
 - Groq LLM parse + rule fallback без ключа
 - `start.bat` / `stop.bat` — сайт + бот вместе
 - Этика: критическая медицина → 103

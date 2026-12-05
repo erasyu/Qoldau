@@ -91,7 +91,7 @@ export interface MatchResult {
   explanation: LocalizedString;
 }
 
-/** Project access roles (Telegram allowlist + admin panel). */
+/** Project access roles (Telegram allowlist). */
 export type ProjectRole =
   | "admin"
   | "operator"

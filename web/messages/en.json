@@ -10,7 +10,6 @@
     "people": "Volunteers",
     "how": "How it works",
     "jury": "For judges",
-    "admin": "Admin",
     "report": "Report"
   },
   "report": {
@@ -21,7 +20,7 @@
     "doneTitle": "Shipped",
     "d1": "Web RU/KK/EN/TR + Demo Mode + full Invite→Done cycle",
     "d2": "AI parse (Groq) + explainable match + score bars",
-    "d3": "Telegram bot with allowlist and roles admin panel",
+    "d3": "Telegram bot allowlist + help verification QR",
     "d4": "Urgent board, volunteer network, Almaty/QyzPU seed",
     "d5": "start.bat / stop.bat — site and bot together",
     "d6": "Ethics 103 + jury page + this report",
@@ -162,28 +161,6 @@
     "doneTitle": "Verification complete",
     "doneBody": "Thank you. The client will see the request closed.",
     "verified": "Verified"
-  },
-  "admin": {
-    "title": "Admin · roles & access",
-    "subtitle": "Project contacts and Telegram allowlist. @Erasyu is owner.",
-    "loginHint": "Enter admin PIN (local default: qoldau).",
-    "pin": "PIN",
-    "enter": "Sign in",
-    "badPin": "Wrong PIN",
-    "error": "Load error",
-    "addTitle": "Add contact",
-    "name": "Name",
-    "telegram": "Telegram",
-    "role": "Role",
-    "tgAllowed": "Allow Telegram bot",
-    "note": "Note",
-    "add": "Add",
-    "addFail": "Could not add (exists or error)",
-    "listTitle": "Contacts",
-    "tgOn": "TG on",
-    "tgOff": "TG off",
-    "remove": "Remove",
-    "keepOwner": "Cannot remove @Erasyu"
   },
   "jury": {
     "title": "For judges and mentors",

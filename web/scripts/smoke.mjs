@@ -82,7 +82,7 @@ ok(
   adminOk.status === 200 && adminOk.body?.contacts?.some((c) => c.telegram === "erasyu"),
 );
 
-for (const path of ["/ru", "/ru/request", "/ru/board", "/ru/people", "/ru/volunteer", "/ru/jury", "/ru/admin", "/ru/report", "/tr", "/kk", "/en"]) {
+for (const path of ["/ru", "/ru/request", "/ru/board", "/ru/people", "/ru/volunteer", "/ru/jury", "/ru/report", "/tr", "/kk", "/en"]) {
   const res = await fetch(`${base}${path}`);
   ok(`page ${path}`, res.status === 200, String(res.status));
 }

@@ -21,10 +21,10 @@ function getBot() {
     if (check.reason === "no_username") {
       await ctx.reply("Нужен публичный @username для allowlist Qoldau.");
     } else if (check.reason === "blocked") {
-      await ctx.reply("Telegram-доступ выключен админом.");
+      await ctx.reply("Telegram-доступ выключен.");
     } else {
       await ctx.reply(
-        `Доступ закрыт. Админ добавляет аккаунты:\n${webBase}/ru/admin`,
+        "Доступ закрыт. Нужен аккаунт из allowlist Qoldau (команда проекта).",
       );
     }
     return null;
@@ -96,6 +96,6 @@ export async function GET() {
   return Response.json({
     ok: true,
     configured: Boolean(process.env.TELEGRAM_BOT_TOKEN),
-    hint: "Allowlist via /admin. Local: start.bat uses long-poll.",
+    hint: "Allowlist from seed contacts. Local: start.bat uses long-poll.",
   });
 }
