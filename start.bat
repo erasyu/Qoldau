@@ -3,7 +3,7 @@ setlocal EnableExtensions
 cd /d "%~dp0"
 
 echo ========================================
-echo   Qoldau — start web + Telegram bot
+echo   Qoldau - start web + Telegram bot
 echo ========================================
 
 if not exist "web\.env.local" (
@@ -32,7 +32,7 @@ echo [..] Stopping previous Qoldau processes if any...
 call "%~dp0stop.bat" /quiet
 
 echo [..] Starting Next.js on http://localhost:3000
-start "Qoldau-Web" /D "%~dp0web" cmd /c "npm run dev > \"%~dp0.run\web.log\" 2>&1"
+start "Qoldau-Web" cmd /c "%~dp0web\scripts\run-web.cmd"
 
 echo [..] Waiting for site...
 set /a _tries=0
@@ -42,26 +42,26 @@ powershell -NoProfile -Command "try { $r = Invoke-WebRequest -Uri http://localho
 if not errorlevel 1 goto web_ready
 if %_tries% GEQ 60 (
   echo [ERROR] Site did not start in time. See .run\web.log
+  type ".run\web.log"
   pause
   exit /b 1
 )
-timeout /t 2 /nobreak >nul
+ping -n 3 127.0.0.1 >nul
 goto wait_web
 
 :web_ready
 echo [OK] Site is up.
 
 echo [..] Starting Telegram long-poll bot
-start "Qoldau-Bot" /D "%~dp0web" cmd /c "node scripts\telegram-poll.mjs > \"%~dp0.run\bot.log\" 2>&1"
+start "Qoldau-Bot" cmd /c "%~dp0web\scripts\run-bot.cmd"
 
-timeout /t 2 /nobreak >nul
+ping -n 3 127.0.0.1 >nul
 echo.
 echo ========================================
 echo   READY
 echo   Web:      http://localhost:3000/ru
 echo   Demo:     http://localhost:3000/ru/request
-echo   Telegram: open your bot -^> /start
-echo             /help ^<text^>
+echo   Telegram: open your bot - /start then /help text
 echo   Logs:     .run\web.log  .run\bot.log
 echo   Stop:     stop.bat
 echo ========================================
