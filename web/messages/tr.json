@@ -10,7 +10,9 @@
     "people": "Gönüllüler",
     "how": "Nasıl çalışır",
     "jury": "Jüri için",
-    "report": "Rapor"
+    "report": "Rapor",
+    "menu": "Menü",
+    "language": "Dil"
   },
   "report": {
     "title": "Çalışma raporu",
@@ -31,12 +33,13 @@
     "r2": "Yabancı TG → kişi allowlist",
     "r3": "Gizler git’te değil; demo veri diskte",
     "r4": "Demo senaryosu DEMO.md’de",
-    "ctaDemo": "Demo Mode aç"
+    "ctaDemo": "Demo Mode aç",
+    "qrError": "QR oluşturulamadı. Bağlantıyı açın."
   },
   "hero": {
     "brand": "Qoldau",
     "headline": "Yardım doğru ellere ulaşır",
-    "sub": "İhtiyacınızı kendi cümlelerinizle yazın — AI Almatı’daki gönüllüleri beceri, semt ve zamana göre eşleştirir ve nedenini açıklar.",
+    "sub": "Neye ihtiyacınız olduğunu kendi cümlelerinizle yazın. Almatı'da yakınınızdaki gönüllüyü bulur, seçimi açıklarız.",
     "ctaPrimary": "Talep oluştur",
     "ctaSecondary": "Gönüllüyüm"
   },
@@ -113,7 +116,30 @@
     "noDistrict": "Belirtilmedi",
     "sourceRule": "yerel çözümleyici",
     "sourceGroq": "Groq",
-    "sourceGemini": "Gemini"
+    "sourceGemini": "Gemini",
+    "namePlaceholder": "Size nasıl hitap edelim",
+    "contactPlaceholder": "+7… veya @username",
+    "textHint": "Tek cümle yeter: ne, nerede, ne zaman.",
+    "newRequest": "Yeni talep",
+    "idleTitle": "Yakınınızdaki kişiler burada görünecek",
+    "idleBody": "Metninizi çözümleyip en fazla üç gönüllüyü gerekçeleriyle gösteririz. Bir örnekle başlayabilirsiniz.",
+    "ex1": "Komşum zor yürüyor, bu akşam Auezov'da market alışverişi yapar mısınız",
+    "ex2": "Hafta içi akşam Bostandık'ta annemle babama telefon ve eGov kurulumu lazım",
+    "ex3": "Hafta sonu Medeu'da ders ve Türkçe çeviri lazım",
+    "matching": "Yakınınızdaki kişiler aranıyor…",
+    "errorTitle": "Eşleştirme yapılamadı",
+    "errorBody": "Metniniz formda duruyor. Bağlantıyı kontrol edip yeniden deneyin.",
+    "retry": "Yeniden dene",
+    "actionError": "Durum kaydedilmedi. Tekrar basın.",
+    "journey": "Yardımın ilerleyişi",
+    "score": "eşleşme",
+    "verified": "Doğrulanmış gönüllü",
+    "proofOpen": "Gönüllü olarak aç",
+    "proofCopy": "Bağlantıyı kopyala",
+    "proofCopied": "Bağlantı kopyalandı",
+    "proofAlt": "Yardımı onaylamak için QR kod",
+    "proofFailed": "QR oluşturulamadı. Aşağıdaki bağlantıyı kullanın.",
+    "critical103": "Hayati tehlike olabilir. Önce 103'ü arayın, gönüllüyü beklemeyin."
   },
   "volunteer": {
     "title": "Gönüllü ol",
@@ -125,20 +151,44 @@
     "bio": "Kısa bio",
     "telegram": "Telegram",
     "submit": "Katıl",
-    "success": "Profil oluşturuldu. Teşekkürler — eşleştirme havuzundasınız."
+    "success": "Profil oluşturuldu. Teşekkürler — eşleştirme havuzundasınız.",
+    "namePlaceholder": "Ad soyad",
+    "bioPlaceholder": "Hangi konularda yardım etmek istersiniz",
+    "needSkill": "Katılmak için adınızı ve en az bir beceri seçin.",
+    "sending": "Profiliniz oluşturuluyor…",
+    "errorBody": "Profil oluşturulamadı. Bilgileriniz duruyor, yeniden gönderin.",
+    "successTitle": "{name}, yardım ağındasınız",
+    "seeNetwork": "Ağı gör",
+    "seeBoard": "Açık talepler",
+    "another": "Başka profil ekle"
   },
   "board": {
     "title": "Açık talepler",
     "subtitle": "Aciller üstte. Eşleşmeyi görmek için dokunun.",
     "empty": "Şimdilik sessiz. İlk talebi siz oluşturun.",
     "open": "Açık",
-    "matched": "Aday var"
+    "matched": "Aday var",
+    "urgentGroup": "Acil",
+    "otherGroup": "Diğerleri",
+    "accepted": "Gönüllü davet edildi",
+    "inProgress": "Devam ediyor",
+    "done": "Tamamlandı",
+    "emptyCta": "Talep oluştur",
+    "rawText": "Kişinin kendi sözleriyle",
+    "district": "Semt"
   },
   "people": {
     "title": "Gönüllü ağı",
     "subtitle": "Yakındaki doğrulanmış insanlar. Yardıma hazır.",
     "done": "iş",
-    "verified": "doğrulanmış"
+    "verified": "doğrulanmış",
+    "all": "Herkes",
+    "filter": "Beceriye göre filtrele",
+    "emptyTitle": "Bu beceriye sahip kimse yok",
+    "emptyBody": "Herkesi gösterin ya da ilk siz olun.",
+    "reset": "Herkesi göster",
+    "join": "Gönüllü ol",
+    "rating": "Puan {value}"
   },
   "footer": {
     "line": "Tech QyzPU Niğde Hack · Vaka 4 · AI and Social Solutions",
@@ -160,7 +210,15 @@
     "confirm": "Yardımı onayla",
     "doneTitle": "Doğrulama tamam",
     "doneBody": "Teşekkürler. Danışan talebin kapandığını görecek.",
-    "verified": "Doğrulandı"
+    "verified": "Doğrulandı",
+    "notFoundBody": "Talep ekranındaki QR'ı yeniden göstermesini isteyin.",
+    "loadError": "Sunucuya ulaşılamıyor",
+    "loadErrorBody": "İnternetinizi kontrol edip yeniden deneyin. Kod hâlâ geçerli.",
+    "retry": "Yeniden dene",
+    "task": "Görev",
+    "category": "Tür",
+    "district": "Semt",
+    "volunteer": "Gönüllü"
   },
   "jury": {
     "title": "Jüri ve mentorlar için",
@@ -174,12 +232,106 @@
     "demoTitle": "Canlı demo",
     "demo1": "/request → Demo Mode",
     "demo2": "Slot parse ve score bars",
-    "demo3": "Davet → Devam ediyor → Bitti",
+    "demo3": "Davet et → Yardımı başlat → gönüllü QR'ı okutur → Tamam",
     "demo4": "Türkiye’den mentorlar için TR",
     "cta": "Demo Mode başlat",
     "ethicsTitle": "Etik ve güven",
     "ethicsBody": "Kritik durum (kalp krizi, bayılma vb.) — hemen 103, gönüllüyü beklemeyin. Qoldau yakındaki günlük yardımdır. Eşleşmeler şeffaf; acil önce; durumlar ve doğrulama rastgele eşleşmeyi azaltır.",
     "nextTitle": "Hackathon sonrası",
     "nextBody": "QyzPU gönüllü kulübü + Almatı STK pilotu, semt Telegram, Supabase free, yardım sonrası puan."
+  },
+  "film": {
+    "label": "Almatı'da bir yardım günü",
+    "scroll": "Kaydırın: yardımla geçen bir gün",
+    "loading": "Sahne hazırlanıyor…",
+    "roles": {
+      "need": "İhtiyaç",
+      "district": "Semt",
+      "helper": "Kim yardım eder"
+    },
+    "scenes": {
+      "clinic": {
+        "title": "Büyükanne doktora",
+        "quote": "“Yarın sabah Alatau'da büyükannemi doktora götürecek biri lazım, acil”",
+        "need": "Ulaşım",
+        "district": "Alatau",
+        "helper": "Arabalı bir gönüllü"
+      },
+      "grocery": {
+        "title": "Komşuya market alışverişi",
+        "quote": "“Komşum zor yürüyor. Bugün Auezov'da onun alışverişini kim yapar?”",
+        "need": "Gıda",
+        "district": "Auezov",
+        "helper": "Aynı avludan biri"
+      },
+      "tech": {
+        "title": "Telefon ve eGov",
+        "quote": "“Annemle babamın telefonunu kurup eGov'u anlatabilir misiniz?”",
+        "need": "Teknoloji",
+        "district": "Bostandık",
+        "helper": "Bilişim gönüllüsü"
+      },
+      "lesson": {
+        "title": "Ders ve çeviri",
+        "quote": "“Bu akşam ödev ve Türkçeye çeviri için yardım lazım”",
+        "need": "Ders, çeviri",
+        "district": "Medeu",
+        "helper": "Çevirmen öğrenci"
+      }
+    }
+  },
+  "example": {
+    "title": "Tek cümle, kimi arayacağımızı söyler",
+    "sentence": "“<time>Yarın sabah</time> <district>Alatau'da</district> <category>büyükannemi doktora götürecek</category> biri lazım, <urgent>acil</urgent>”",
+    "values": {
+      "category": "Ulaşım",
+      "urgency": "Acil",
+      "district": "Alatau",
+      "time": "Yarın sabah"
+    }
+  },
+  "cast": {
+    "title": "Başrollerde",
+    "asks": {
+      "role": "İsteyen",
+      "name": "Alatau'dan bir büyükanne"
+    },
+    "drives": {
+      "role": "Götüren",
+      "name": "Arabalı bir gönüllü"
+    },
+    "carries": {
+      "role": "Getiren",
+      "name": "Bir komşu"
+    },
+    "setsUp": {
+      "role": "Kuran",
+      "name": "Bilişim öğrencisi"
+    },
+    "translates": {
+      "role": "Çeviren",
+      "name": "Değişim öğrencisi"
+    },
+    "next": {
+      "role": "Sıradaki sahne",
+      "name": "Sizin adınız"
+    },
+    "join": "Gönüllü ol"
+  },
+  "time": {
+    "tomorrow_morning": "Yarın sabah",
+    "tomorrow": "Yarın",
+    "weekday_day": "Hafta içi gündüz",
+    "weekday_evening": "Hafta içi akşam",
+    "weekend_day": "Hafta sonu gündüz",
+    "weekend_evening": "Hafta sonu akşam"
+  },
+  "states": {
+    "errorTitle": "Sayfa yüklenemedi",
+    "errorBody": "Veriler gelmedi. Yeniden yükleyin.",
+    "notFoundTitle": "Böyle bir sayfa yok",
+    "notFoundBody": "Talep kapatılmış ya da adres hatalı olabilir.",
+    "home": "Ana sayfaya dön",
+    "retry": "Yeniden dene"
   }
 }

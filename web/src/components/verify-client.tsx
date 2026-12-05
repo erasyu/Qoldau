@@ -1,8 +1,11 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { BadgeCheck, Loader2 } from "lucide-react";
+import { PageHead } from "@/components/page-head";
+import { EmptyState, ErrorState, SkeletonRows, SuccessState } from "@/components/states";
+import { Link } from "@/i18n/navigation";
 import { CATEGORY_META } from "@/lib/categories";
 import { DISTRICTS } from "@/lib/districts";
 import type { DistrictId, HelpCategory, Locale, LocalizedString } from "@/lib/types";
@@ -22,40 +25,52 @@ type Payload = {
   volunteer: { id: string; name: string } | null;
 };
 
+type Load = "loading" | "ready" | "missing" | "offline";
+
 export function VerifyClient({ token }: { token: string }) {
   const t = useTranslations("verify");
+  const ts = useTranslations("states");
   const locale = useLocale() as Locale;
   const [data, setData] = useState<Payload | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [load, setLoad] = useState<Load>("loading");
+  const [attempt, setAttempt] = useState(0);
   const [name, setName] = useState("");
-  const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [submitFailed, setSubmitFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
         const res = await fetch(`/api/verify/${encodeURIComponent(token)}`);
-        if (!res.ok) throw new Error("missing");
-        const json = (await res.json()) as Payload;
-        if (!cancelled) {
-          setData(json);
-          if (json.volunteer?.name) setName(json.volunteer.name);
+        if (cancelled) return;
+        if (!res.ok) {
+          setLoad(res.status === 404 ? "missing" : "offline");
+          return;
         }
+        const json = (await res.json()) as Payload;
+        if (cancelled) return;
+        setData(json);
+        if (json.volunteer?.name) setName(json.volunteer.name);
+        setLoad("ready");
       } catch {
-        if (!cancelled) setError(t("notFound"));
-      } finally {
-        if (!cancelled) setLoading(false);
+        if (!cancelled) setLoad("offline");
       }
     })();
     return () => {
       cancelled = true;
     };
-  }, [token, t]);
+  }, [token, attempt]);
 
-  async function confirm() {
+  function retry() {
+    setLoad("loading");
+    setAttempt((n) => n + 1);
+  }
+
+  async function confirm(e: React.FormEvent) {
+    e.preventDefault();
     setSubmitting(true);
-    setError(null);
+    setSubmitFailed(false);
     try {
       const res = await fetch(`/api/verify/${encodeURIComponent(token)}`, {
         method: "POST",
@@ -63,10 +78,7 @@ export function VerifyClient({ token }: { token: string }) {
         body: JSON.stringify({ volunteerName: name }),
       });
       if (!res.ok) throw new Error("fail");
-      const json = (await res.json()) as {
-        request: Payload["request"];
-        already?: boolean;
-      };
+      const json = (await res.json()) as { request: Payload["request"]; already?: boolean };
       setData((prev) =>
         prev
           ? {
@@ -81,99 +93,101 @@ export function VerifyClient({ token }: { token: string }) {
             }
           : prev,
       );
+      window.scrollTo({ top: 0 });
     } catch {
-      setError(t("error"));
+      setSubmitFailed(true);
     } finally {
       setSubmitting(false);
     }
   }
 
-  if (loading) {
-    return (
-      <div className="flex min-h-[40vh] items-center justify-center gap-2 text-muted-foreground">
-        <Loader2 className="size-5 animate-spin" aria-hidden />
-        {t("loading")}
-      </div>
-    );
-  }
-
-  if (error && !data) {
-    return (
-      <div className="mx-auto max-w-md px-4 py-16 text-center">
-        <p className="text-destructive">{error}</p>
-      </div>
-    );
-  }
-
-  if (!data) return null;
-  const { request, volunteer } = data;
-  const verified = Boolean(request.verifiedAt);
+  const verified = Boolean(data?.request.verifiedAt);
 
   return (
-    <div className="mx-auto max-w-md px-4 py-10 sm:px-6">
-      <p className="font-display text-sm font-medium text-primary">Qoldau</p>
-      <h1 className="mt-2 font-display text-2xl font-semibold">
-        {verified ? t("doneTitle") : t("title")}
-      </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {verified ? t("doneBody") : t("subtitle")}
-      </p>
+    <>
+      <PageHead title={t("title")} lead={load === "ready" && !verified ? t("subtitle") : undefined} />
+      <div className="shell max-w-xl! pb-20 pt-6">
+        {load === "loading" && <SkeletonRows rows={2} label={t("loading")} />}
 
-      <section className="mt-6 rounded-[16px] border border-border bg-card p-5 shadow-[var(--shadow-panel)]">
-        <p className="text-xs text-muted-foreground">{t("client")}</p>
-        <p className="font-medium">{request.requesterName}</p>
-        <p className="mt-3 text-sm">{tLocal(request.summary, locale)}</p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          {tLocal(CATEGORY_META[request.category].label, locale)}
-          {request.district
-            ? ` · ${tLocal(DISTRICTS[request.district].name, locale)}`
-            : ""}
-          {volunteer ? ` · ${volunteer.name}` : ""}
-        </p>
-      </section>
+        {load === "missing" && (
+          <EmptyState title={t("notFound")} body={t("notFoundBody")}>
+            <Link href="/" className="btn btn-ghost">
+              {ts("home")}
+            </Link>
+          </EmptyState>
+        )}
 
-      {verified ? (
-        <div className="mt-6 flex items-start gap-2 rounded-[12px] bg-primary/10 p-4 text-sm">
-          <BadgeCheck className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-          <div>
-            <p className="font-medium text-primary">{t("verified")}</p>
-            <p className="text-muted-foreground">
-              {request.verifiedByName} ·{" "}
-              {request.verifiedAt
-                ? new Date(request.verifiedAt).toLocaleString(locale)
-                : ""}
-            </p>
+        {load === "offline" && (
+          <ErrorState title={t("loadError")} body={t("loadErrorBody")}>
+            <button type="button" onClick={retry} className="btn btn-primary">
+              {t("retry")}
+            </button>
+          </ErrorState>
+        )}
+
+        {load === "ready" && data && (
+          <div className="space-y-5">
+            {verified && (
+              <SuccessState title={t("doneTitle")} body={t("doneBody")}>
+                <p className="font-bold">
+                  {t("verified")}: {data.request.verifiedByName},{" "}
+                  {data.request.verifiedAt && new Date(data.request.verifiedAt).toLocaleString(locale)}
+                </p>
+              </SuccessState>
+            )}
+
+            <section className="panel p-5">
+              <p className="font-medium">{tLocal(data.request.summary, locale)}</p>
+              <dl className="credits mt-5 border-t border-border pt-5">
+                <dt>{t("client")}</dt>
+                <dd>{data.request.requesterName}</dd>
+                <dt>{t("category")}</dt>
+                <dd>{tLocal(CATEGORY_META[data.request.category].label, locale)}</dd>
+                {data.request.district && (
+                  <>
+                    <dt>{t("district")}</dt>
+                    <dd>{tLocal(DISTRICTS[data.request.district].name, locale)}</dd>
+                  </>
+                )}
+                {data.volunteer && (
+                  <>
+                    <dt>{t("volunteer")}</dt>
+                    <dd>{data.volunteer.name}</dd>
+                  </>
+                )}
+              </dl>
+            </section>
+
+            {!verified && (
+              <form onSubmit={confirm} className="space-y-4">
+                <label className="block space-y-1.5">
+                  <span className="text-sm font-bold">{t("yourName")}</span>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="field"
+                    autoComplete="name"
+                    required
+                  />
+                </label>
+                {submitFailed && (
+                  <p role="alert" className="text-sm font-bold text-destructive">
+                    {t("error")}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={submitting || name.trim().length < 2}
+                  className="btn btn-primary min-h-14 w-full text-base"
+                >
+                  {submitting && <Loader2 className="size-4 animate-spin" aria-hidden />}
+                  {t("confirm")}
+                </button>
+              </form>
+            )}
           </div>
-        </div>
-      ) : (
-        <div className="mt-6 space-y-3">
-          <label className="block space-y-1.5 text-sm">
-            <span className="font-medium">{t("yourName")}</span>
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-[10px] border border-border bg-card px-3 py-2.5 outline-none focus:ring-2 focus:ring-ring"
-              required
-            />
-          </label>
-          {error && (
-            <p className="text-sm text-destructive" role="alert">
-              {error}
-            </p>
-          )}
-          <button
-            type="button"
-            disabled={submitting || name.trim().length < 2}
-            onClick={confirm}
-            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-          >
-            {submitting ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden />
-            ) : null}
-            {t("confirm")}
-          </button>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </>
   );
 }

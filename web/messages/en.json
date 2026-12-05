@@ -10,7 +10,9 @@
     "people": "Volunteers",
     "how": "How it works",
     "jury": "For judges",
-    "report": "Report"
+    "report": "Report",
+    "menu": "Menu",
+    "language": "Language"
   },
   "report": {
     "title": "Work report",
@@ -31,12 +33,13 @@
     "r2": "Random TG users → contact allowlist",
     "r3": "Secrets not in git; demo data on disk",
     "r4": "Demo script locked in DEMO.md",
-    "ctaDemo": "Open Demo Mode"
+    "ctaDemo": "Open Demo Mode",
+    "qrError": "The QR didn't render. Open the link."
   },
   "hero": {
     "brand": "Qoldau",
     "headline": "Help finds the right hands",
-    "sub": "Describe what you need in your own words — AI matches Almaty volunteers by skills, district and time, and explains why each person fits.",
+    "sub": "Say what you need in your own words. We find a volunteer nearby in Almaty and explain the choice.",
     "ctaPrimary": "Post a request",
     "ctaSecondary": "I volunteer"
   },
@@ -113,7 +116,30 @@
     "noDistrict": "Not specified",
     "sourceRule": "local parser",
     "sourceGroq": "Groq",
-    "sourceGemini": "Gemini"
+    "sourceGemini": "Gemini",
+    "namePlaceholder": "What should we call you",
+    "contactPlaceholder": "+7… or @username",
+    "textHint": "One sentence is enough: what, where and when.",
+    "newRequest": "New request",
+    "idleTitle": "People nearby will appear here",
+    "idleBody": "We read your text and show up to three volunteers, with the reason for each. You can start from an example.",
+    "ex1": "My neighbour can barely walk, please buy groceries in Auezov this evening",
+    "ex2": "Help my parents set up a phone and eGov in Bostandyk on a weekday evening",
+    "ex3": "I need a lesson and a Turkish translation in Medeu this weekend",
+    "matching": "Looking for people nearby…",
+    "errorTitle": "Matching didn't go through",
+    "errorBody": "Your text is still in the form. Check the connection and try again.",
+    "retry": "Try again",
+    "actionError": "The status didn't save. Press again.",
+    "journey": "Progress of help",
+    "score": "match",
+    "verified": "Verified volunteer",
+    "proofOpen": "Open as the volunteer",
+    "proofCopy": "Copy link",
+    "proofCopied": "Link copied",
+    "proofAlt": "QR code to confirm the help",
+    "proofFailed": "The QR didn't render. Use the link below.",
+    "critical103": "This may be life-threatening. Call 103 first, don't wait for a volunteer."
   },
   "volunteer": {
     "title": "Become a volunteer",
@@ -125,20 +151,44 @@
     "bio": "Short bio",
     "telegram": "Telegram",
     "submit": "Join",
-    "success": "Profile created. Thank you — you’re in the matching pool."
+    "success": "Profile created. Thank you — you’re in the matching pool.",
+    "namePlaceholder": "First and last name",
+    "bioPlaceholder": "What you like helping with",
+    "needSkill": "Add your name and at least one skill to join.",
+    "sending": "Creating your profile…",
+    "errorBody": "The profile wasn't created. Your answers are still here, send them again.",
+    "successTitle": "{name}, you're in the network",
+    "seeNetwork": "See the network",
+    "seeBoard": "Open requests",
+    "another": "Add another profile"
   },
   "board": {
     "title": "Open requests",
     "subtitle": "Urgent ones first. Tap to see matches.",
     "empty": "Quiet for now. Post the first request.",
     "open": "Open",
-    "matched": "Has candidates"
+    "matched": "Has candidates",
+    "urgentGroup": "Urgent",
+    "otherGroup": "Everything else",
+    "accepted": "Volunteer invited",
+    "inProgress": "In progress",
+    "done": "Done",
+    "emptyCta": "Post a request",
+    "rawText": "In their own words",
+    "district": "District"
   },
   "people": {
     "title": "Volunteer network",
     "subtitle": "Verified people nearby. Ready to help.",
     "done": "done",
-    "verified": "verified"
+    "verified": "verified",
+    "all": "Everyone",
+    "filter": "Filter by skill",
+    "emptyTitle": "Nobody with this skill yet",
+    "emptyBody": "Show everyone, or be the first.",
+    "reset": "Show everyone",
+    "join": "Become a volunteer",
+    "rating": "Rating {value}"
   },
   "footer": {
     "line": "Tech QyzPU Niğde Hack · Case 4 · AI and Social Solutions",
@@ -160,7 +210,15 @@
     "confirm": "Confirm help",
     "doneTitle": "Verification complete",
     "doneBody": "Thank you. The client will see the request closed.",
-    "verified": "Verified"
+    "verified": "Verified",
+    "notFoundBody": "Ask the person to show the QR again from their request screen.",
+    "loadError": "Can't reach the server",
+    "loadErrorBody": "Check your internet and try again. The code is still valid.",
+    "retry": "Try again",
+    "task": "Task",
+    "category": "Type",
+    "district": "District",
+    "volunteer": "Volunteer"
   },
   "jury": {
     "title": "For judges and mentors",
@@ -174,12 +232,106 @@
     "demoTitle": "Live demo",
     "demo1": "Open /request → Demo Mode",
     "demo2": "Show slot parse and score bars",
-    "demo3": "Invite → In progress → Done",
+    "demo3": "Invite → Start help → the volunteer scans the QR → Done",
     "demo4": "Switch to TR for mentors from Turkey",
     "cta": "Launch Demo Mode",
     "ethicsTitle": "Ethics and trust",
     "ethicsBody": "Critical condition (heart attack, loss of consciousness, etc.) — call 103 immediately, do not wait for a volunteer. Qoldau is everyday nearby help. Matches are transparent; urgent first; statuses and verification reduce random matches.",
     "nextTitle": "After the hackathon",
     "nextBody": "Pilot with QyzPU volunteer club + Almaty NGOs, district Telegram channels, Supabase free instead of memory store, post-help ratings."
+  },
+  "film": {
+    "label": "One day of help in Almaty",
+    "scroll": "Scroll through one day of help",
+    "loading": "Setting the scene…",
+    "roles": {
+      "need": "Needed",
+      "district": "District",
+      "helper": "Who helps"
+    },
+    "scenes": {
+      "clinic": {
+        "title": "Grandma sees the doctor",
+        "quote": "“Need someone tomorrow morning in Alatau to take grandma to the doctor, urgent”",
+        "need": "A ride",
+        "district": "Alatau",
+        "helper": "A volunteer with a car"
+      },
+      "grocery": {
+        "title": "Groceries for a neighbour",
+        "quote": "“My neighbour can barely walk. Who can shop for her in Auezov today?”",
+        "need": "Groceries",
+        "district": "Auezov",
+        "helper": "Someone from the courtyard"
+      },
+      "tech": {
+        "title": "Phone and eGov",
+        "quote": "“Can you set up my parents' phone and walk them through eGov?”",
+        "need": "Tech help",
+        "district": "Bostandyk",
+        "helper": "An IT volunteer"
+      },
+      "lesson": {
+        "title": "A lesson and a translation",
+        "quote": "“I need help with homework and a Turkish translation this evening”",
+        "need": "Tutoring, translation",
+        "district": "Medeu",
+        "helper": "A student translator"
+      }
+    }
+  },
+  "example": {
+    "title": "One sentence tells us who to look for",
+    "sentence": "“<category>Take grandma to the doctor</category> in <district>Alatau</district> <time>tomorrow morning</time>, <urgent>urgent</urgent>”",
+    "values": {
+      "category": "Transport",
+      "urgency": "Urgent",
+      "district": "Alatau",
+      "time": "Tomorrow morning"
+    }
+  },
+  "cast": {
+    "title": "Starring",
+    "asks": {
+      "role": "Asks",
+      "name": "A grandmother in Alatau"
+    },
+    "drives": {
+      "role": "Drives",
+      "name": "A volunteer with a car"
+    },
+    "carries": {
+      "role": "Carries",
+      "name": "A neighbour"
+    },
+    "setsUp": {
+      "role": "Sets up",
+      "name": "An IT student"
+    },
+    "translates": {
+      "role": "Translates",
+      "name": "An exchange student"
+    },
+    "next": {
+      "role": "Next scene",
+      "name": "Your name"
+    },
+    "join": "Become a volunteer"
+  },
+  "time": {
+    "tomorrow_morning": "Tomorrow morning",
+    "tomorrow": "Tomorrow",
+    "weekday_day": "Weekdays, daytime",
+    "weekday_evening": "Weekday evenings",
+    "weekend_day": "Weekends, daytime",
+    "weekend_evening": "Weekend evenings"
+  },
+  "states": {
+    "errorTitle": "This page didn't load",
+    "errorBody": "The data didn't arrive. Load it again.",
+    "notFoundTitle": "There's no such page",
+    "notFoundBody": "The request may be closed, or the address has a typo.",
+    "home": "Go to the home page",
+    "retry": "Try again"
   }
 }

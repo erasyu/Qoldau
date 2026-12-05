@@ -1,5 +1,6 @@
 import { CATEGORY_META } from "./categories";
 import { DISTRICTS, DISTRICT_ALIASES } from "./districts";
+import { timeLabel } from "./time";
 import type {
   DistrictId,
   HelpCategory,
@@ -78,10 +79,10 @@ function buildSummary(
   const d = district ? DISTRICTS[district].name : null;
   const urgent = urgency === "high" || urgency === "critical";
   return {
-    ru: `${urgent ? "Срочно. " : ""}${cat.ru}${d ? ` · ${d.ru}` : ""}${timeWindow ? ` · ${timeWindow}` : ""}. ${short}`,
-    kk: `${urgent ? "Шұғыл. " : ""}${cat.kk}${d ? ` · ${d.kk}` : ""}${timeWindow ? ` · ${timeWindow}` : ""}. ${short}`,
-    en: `${urgent ? "Urgent. " : ""}${cat.en}${d ? ` · ${d.en}` : ""}${timeWindow ? ` · ${timeWindow}` : ""}. ${short}`,
-    tr: `${urgent ? "Acil. " : ""}${cat.tr}${d ? ` · ${d.tr}` : ""}${timeWindow ? ` · ${timeWindow}` : ""}. ${short}`,
+    ru: `${urgent ? "Срочно. " : ""}${cat.ru}${d ? ` · ${d.ru}` : ""}${timeWindow ? ` · ${timeLabel(timeWindow, "ru")}` : ""}. ${short}`,
+    kk: `${urgent ? "Шұғыл. " : ""}${cat.kk}${d ? ` · ${d.kk}` : ""}${timeWindow ? ` · ${timeLabel(timeWindow, "kk")}` : ""}. ${short}`,
+    en: `${urgent ? "Urgent. " : ""}${cat.en}${d ? ` · ${d.en}` : ""}${timeWindow ? ` · ${timeLabel(timeWindow, "en")}` : ""}. ${short}`,
+    tr: `${urgent ? "Acil. " : ""}${cat.tr}${d ? ` · ${d.tr}` : ""}${timeWindow ? ` · ${timeLabel(timeWindow, "tr")}` : ""}. ${short}`,
   };
 }
 

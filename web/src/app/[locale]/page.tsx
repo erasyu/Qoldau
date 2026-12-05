@@ -1,135 +1,120 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { FilmStory } from "@/components/film/film-story";
+import { Ridge } from "@/components/ridge";
 import { Link } from "@/i18n/navigation";
-import {
-  HandHeart,
-  Languages,
-  MapPinned,
-  ShieldCheck,
-  Sparkles,
-  Timer,
-} from "lucide-react";
 
 type Props = { params: Promise<{ locale: string }> };
+
+const SLOTS = ["category", "urgency", "district", "time"] as const;
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
 
+  const mark = (urgent = false) =>
+    function Mark(chunks: React.ReactNode) {
+      return (
+        <mark
+          className={
+            urgent
+              ? "box-decoration-clone rounded-[6px] bg-accent px-1.5 text-accent-foreground"
+              : "box-decoration-clone bg-transparent text-primary underline decoration-primary/35 decoration-[3px] underline-offset-[7px]"
+          }
+        >
+          {chunks}
+        </mark>
+      );
+    };
+
   return (
     <>
-      <section className="hero-atmosphere relative overflow-hidden">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:pt-24">
-          <div>
-            <p className="animate-rise font-display text-sm font-medium tracking-wide text-primary">
-              {t("hero.brand")}
-            </p>
-            <h1 className="animate-rise animate-rise-delay-1 mt-4 max-w-xl text-4xl font-semibold text-foreground sm:text-5xl lg:text-6xl">
-              {t("hero.headline")}
-            </h1>
-            <p className="animate-rise animate-rise-delay-2 mt-5 max-w-lg text-base text-muted-foreground sm:text-lg">
-              {t("hero.sub")}
-            </p>
-            <div className="animate-rise animate-rise-delay-3 mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/request"
-                className="inline-flex min-h-11 items-center rounded-[10px] bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-              >
-                {t("hero.ctaPrimary")}
-              </Link>
-              <Link
-                href="/volunteer"
-                className="inline-flex min-h-11 items-center rounded-[10px] border border-border bg-card/70 px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
-              >
-                {t("hero.ctaSecondary")}
-              </Link>
-            </div>
-          </div>
+      <FilmStory />
 
-          <div className="animate-rise animate-rise-delay-2 relative hidden min-h-[280px] lg:block">
-            <div className="absolute inset-0 rounded-[16px] border border-border/60 bg-card/40 p-6 shadow-[var(--shadow-panel)] backdrop-blur-sm">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Sparkles className="size-4 text-accent" aria-hidden />
-                Live match preview
-              </div>
-              <p className="mt-4 font-display text-lg text-foreground">
-                «Нужен кто-то завтра утром в Алатау свозить бабушку к врачу,
-                срочно»
-              </p>
-              <div className="mt-6 space-y-3">
-                {[
-                  { name: "Айгерим", why: "медицина · Алмалы · 94%" },
-                  { name: "Сабина", why: "сопровождение · Жетысу · 88%" },
-                  { name: "Арман", why: "транспорт · Турксиб · 81%" },
-                ].map((row) => (
-                  <div
-                    key={row.name}
-                    className="flex items-center justify-between border-l-2 border-primary bg-background/70 px-3 py-2"
-                  >
-                    <span className="font-medium">{row.name}</span>
-                    <span className="text-xs text-muted-foreground">
-                      {row.why}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* morning after: how one sentence becomes a match */}
+      <section id="how" className="shell scroll-mt-24 py-20 sm:py-28">
+        <h2 className="max-w-[20ch] text-3xl font-semibold sm:text-5xl">{t("example.title")}</h2>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-          {t("trust.title")}
-        </h2>
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {(
-            [
-              ["explain", ShieldCheck],
-              ["local", MapPinned],
-              ["urgent", Timer],
-              ["langs", Languages],
-            ] as const
-          ).map(([key, Icon]) => (
-            <div key={key} className="space-y-2">
-              <Icon className="size-5 text-primary" aria-hidden />
-              <h3 className="font-display text-base font-semibold">
-                {t(`trust.items.${key}.title`)}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {t(`trust.items.${key}.text`)}
-              </p>
+        <p className="mt-10 max-w-[30ch] font-display text-2xl font-light leading-[1.6] sm:text-[2.25rem] sm:leading-[1.6]">
+          {t.rich("example.sentence", {
+            time: mark(),
+            district: mark(),
+            category: mark(),
+            urgent: mark(true),
+          })}
+        </p>
+
+        <dl className="mt-10 grid grid-cols-2 border-y border-border lg:grid-cols-4">
+          {SLOTS.map((slot) => (
+            <div key={slot} className="py-5 pr-4">
+              <dt className="text-sm text-muted-foreground">{t(`request.${slot}`)}</dt>
+              <dd className="mt-1 font-display text-lg font-semibold">
+                {t(`example.values.${slot}`)}
+              </dd>
             </div>
           ))}
+        </dl>
+
+        <ol className="mt-14 grid gap-10 md:grid-cols-3">
+          {(["s1", "s2", "s3"] as const).map((key, i) => (
+            <li key={key} className="flex gap-4">
+              <span className="font-display text-3xl font-light text-primary" aria-hidden>
+                {i + 1}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold">{t(`how.${key}.title`)}</h3>
+                <p className="mt-2 text-muted-foreground">{t(`how.${key}.text`)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="bg-muted/60">
+        <div className="shell grid gap-10 py-20 lg:grid-cols-[0.8fr_1.2fr]">
+          <h2 className="text-3xl font-semibold sm:text-4xl">{t("trust.title")}</h2>
+          <dl>
+            {(["explain", "local", "urgent", "langs"] as const).map((key) => (
+              <div
+                key={key}
+                className="grid gap-1 border-t border-border py-6 sm:grid-cols-[14rem_1fr] sm:gap-6"
+              >
+                <dt className="font-display text-base font-semibold">
+                  {t(`trust.items.${key}.title`)}
+                </dt>
+                <dd className="text-muted-foreground">{t(`trust.items.${key}.text`)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      <section id="how" className="border-y border-border/70 bg-muted/40">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold sm:text-3xl">
-            {t("how.title")}
-          </h2>
-          <ol className="mt-10 grid gap-10 md:grid-cols-3">
-            {(["s1", "s2", "s3"] as const).map((key, i) => (
-              <li key={key} className="relative">
-                <span className="font-display text-4xl text-primary/25">
-                  {i + 1}
-                </span>
-                <h3 className="mt-2 font-display text-lg font-semibold">
-                  {t(`how.${key}.title`)}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {t(`how.${key}.text`)}
-                </p>
-              </li>
+      {/* closing credits: the open role is yours */}
+      <section className="bg-forest-deep text-[#f4f7f5]">
+        <Ridge className="h-20 w-full rotate-180 sm:h-32" far="#e4ebe699" near="#e4ebe6" />
+        <div className="shell pb-24 pt-12 text-center">
+          <h2 className="text-3xl font-semibold sm:text-5xl">{t("cast.title")}</h2>
+          <dl className="credits mx-auto mt-12 max-w-xl grid-cols-2! gap-y-4! text-left text-lg">
+            {(["asks", "drives", "carries", "setsUp", "translates"] as const).map((key) => (
+              <div key={key} className="contents">
+                <dt className="text-base!">{t(`cast.${key}.role`)}</dt>
+                <dd>{t(`cast.${key}.name`)}</dd>
+              </div>
             ))}
-          </ol>
-          <div className="mt-12">
-            <Link
-              href="/request"
-              className="inline-flex items-center gap-2 rounded-[10px] bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
-            >
-              <HandHeart className="size-4" aria-hidden />
+            <div className="contents">
+              <dt className="text-base!">{t("cast.next.role")}</dt>
+              <dd>
+                <span className="inline-block border-b-2 border-dashed border-accent pb-1 font-display text-xl text-[#f0b762]">
+                  {t("cast.next.name")}
+                </span>
+              </dd>
+            </div>
+          </dl>
+          <div className="mt-14 flex flex-wrap justify-center gap-3">
+            <Link href="/volunteer" className="btn btn-light min-h-12 px-6 text-base">
+              {t("cast.join")}
+            </Link>
+            <Link href="/request" className="btn btn-outline-light min-h-12 px-6 text-base">
               {t("hero.ctaPrimary")}
             </Link>
           </div>

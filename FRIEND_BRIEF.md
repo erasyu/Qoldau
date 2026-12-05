@@ -1,43 +1,40 @@
-# Бриф для дизайнера (Aikyn) — Qoldau
+# Бриф — визуал Qoldau (Case 4)
 
-Репо: https://github.com/erasyu/Qoldau  
-Ветка: `main`  
-Дизайн-токены: `DESIGN.md` (не ломай без причины: Unbounded + Manrope, forest green, без Inter/purple)
+Работа **локально** (без GitHub App / invite). Токены: `DESIGN.md`  
+(Unbounded + Manrope, forest green `#0F5C45`, без Inter / purple / cream+terracotta)
 
-## Твоя миссия
-Сделать сайт **дорого / кинематографично / доверчиво**, чтобы жюри захотело присоединиться.
+## Миссия
+Сайт **дорого · кинематографично · доверчиво**. Жюри должно захотеть присоединиться.  
+Если снять логотип с первого экрана и страница «как любой стартап» — **провал**, переделай.
 
-### Must
-1. **Scroll-story как титры фильма** на лендинге: при скролле проходят «сцены помощи» (3D-модели / композиции):
-   - свозят бабушку к врачу
-   - продукты соседу
-   - настройка телефона / eGov
-   - урок / перевод для студента
-2. Стилизовать весь UI под `DESIGN.md`, но смелее по art direction (не шаблон SaaS).
-3. Проработать состояния: loading / empty / error / success на request, board, people, verify.
-4. Сохранить 4 языка (строки в `web/messages/*.json` — новые ключи добавляй во все 4 файла).
-5. Не трогай секреты. `.env.local` тебе не нужен для чистого UI; для проверки логики попроси тимлида `start.bat` или моки.
+## Must
+1. **Лендинг = титры фильма при скролле.** Сцены помощи с 3D (лёгкие GLB / R3F, Draco, FPS на ноуте демо):
+   - свозят бабушку к врачу  
+   - продукты соседу  
+   - настройка телефона / eGov  
+   - урок / перевод студенту  
+2. Hero первого экрана: бренд **Qoldau** + 1 headline + 1 фраза + CTA + full-bleed атмосфера. Без статов, карточек, pill-кластеров в hero.
+3. Стилизуй весь UI под `DESIGN.md`, смелее по art direction (не SaaS-шаблон):  
+   `request` · `board` · `people` · `volunteer` · `jury` · `report` · `verify`.
+4. Состояния: **loading / empty / error / success** на операционных экранах.
+5. i18n: новые строки сразу в `web/messages/{ru,kk,en,tr}.json`.
+6. Перед «готово»: скрины **desktop 1440** и **mobile 390**, один fix-pass.
 
-### Nice
-- Микро-motion (GSAP/scroll), `prefers-reduced-motion`
-- 3D: R3F + лёгкие GLB (Draco), не убивать FPS на ноутбуке демо
-- Иконки Lucide, без emoji
+## Nice
+- GSAP / ScrollTrigger + микро-motion; уважай `prefers-reduced-motion`
+- Lucide, без emoji-иконок
+- Motion: минимум 2–3 осмысленных жеста (не шум)
 
-### Не ломай
-- Demo Mode flow: parse → match → accept → in progress → done
-- API routes `/api/match`, `/api/verify`, Telegram allowlist
+## Не ломай
+- Demo Mode: parse → match → invite → in progress → **QR у клиента → scan волонтёром → done**
+- API: `/api/match`, `/api/verify`, `/api/requests`, Telegram allowlist (seed)
 - i18n routing `/ru|/kk|/en|/tr`
+- Секреты: не трогай `.env.local`, `APIAI.txt`, `TGtock.txt`; ключи не коммить
 
-## Как сдать
+## Локальный запуск
 ```bash
-git clone https://github.com/erasyu/Qoldau.git
-cd Qoldau
-# правки...
-git checkout -b design/aikyn
-git add -A
-git commit -m "design: cinematic scroll story + UI polish"
-git push -u origin design/aikyn
-# или сразу в main, если договорились
+cd web && npm install && npm run dev
+# или из корня: start.bat
 ```
 
-Потом напиши в чат: что поменял + скрины desktop 1440 / mobile 390.
+Коммит: `design: cinematic scroll story + UI polish`

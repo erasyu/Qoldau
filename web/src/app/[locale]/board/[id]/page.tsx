@@ -1,11 +1,14 @@
+import { ArrowLeft, BadgeCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { BadgeCheck } from "lucide-react";
+import { PageHead } from "@/components/page-head";
+import { ScoreBars } from "@/components/score-bars";
+import { EmptyState } from "@/components/states";
 import { Link } from "@/i18n/navigation";
 import { CATEGORY_META, URGENCY_META } from "@/lib/categories";
 import { DISTRICTS } from "@/lib/districts";
 import { matchVolunteers } from "@/lib/match";
-import { getRequest, listVolunteers } from "@/lib/store";
+import { getRequest, getVolunteer, listVolunteers } from "@/lib/store";
 import type { Locale } from "@/lib/types";
 import { tLocal } from "@/lib/utils";
 
@@ -21,62 +24,81 @@ export default async function BoardDetailPage({ params }: Props) {
   if (!request) notFound();
 
   const matches = matchVolunteers(request, listVolunteers(), 3);
+  const assigned = request.assignedVolunteerId
+    ? getVolunteer(request.assignedVolunteerId)
+    : null;
+  const category = tLocal(CATEGORY_META[request.parsed.category].label, locale);
+  const district = request.parsed.district
+    ? tLocal(DISTRICTS[request.parsed.district].name, locale)
+    : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <Link href="/board" className="text-sm text-primary hover:underline">
-        ← {t("title")}
-      </Link>
-
-      <h1 className="mt-4 font-display text-2xl font-semibold sm:text-3xl">
-        {tLocal(request.parsed.summary, locale)}
-      </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {request.requesterName} ·{" "}
-        {tLocal(CATEGORY_META[request.parsed.category].label, locale)} ·{" "}
-        {tLocal(URGENCY_META[request.parsed.urgency], locale)}
-        {request.parsed.district
-          ? ` · ${tLocal(DISTRICTS[request.parsed.district].name, locale)}`
-          : ""}
-      </p>
-      <p className="mt-4 rounded-[12px] bg-muted/60 p-4 text-sm">
-        {request.parsed.rawText}
-      </p>
-
-      <h2 className="mt-10 font-display text-lg font-semibold">{tr("matches")}</h2>
-      <ul className="mt-4 space-y-4">
-        {matches.map((m) => (
-          <li
-            key={m.volunteer.id}
-            className="border-l-2 border-primary bg-card px-4 py-4 shadow-[var(--shadow-panel)]"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-display font-semibold">
-                {m.volunteer.name}
-                {m.volunteer.verified && (
-                  <BadgeCheck className="ml-1 inline size-4 text-primary" />
-                )}
-              </p>
-              <span className="text-sm font-semibold text-primary">
-                {Math.round(m.score * 100)}%
-              </span>
-            </div>
-            <p className="mt-2 text-sm">{tLocal(m.explanation, locale)}</p>
-            <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-              {m.reasons.map((r, i) => (
-                <li key={`${r.code}-${i}`}>· {tLocal(r.label, locale)}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-
-      <Link
-        href="/request"
-        className="mt-8 inline-flex rounded-[10px] bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
+    <>
+      <PageHead
+        title={district ? `${category}, ${district}` : category}
+        lead={tLocal(request.parsed.summary, locale)}
       >
-        {tr("demo")}
-      </Link>
-    </div>
+        <Link href="/board" className="btn btn-outline-light">
+          <ArrowLeft className="size-4" aria-hidden />
+          {t("title")}
+        </Link>
+      </PageHead>
+
+      <div className="shell grid items-start gap-8 pb-20 pt-8 lg:grid-cols-[22rem_minmax(0,1fr)]">
+        <aside className="panel p-5">
+          <h2 className="text-sm font-semibold">{t("rawText")}</h2>
+          <blockquote className="mt-3 border-l-2 border-accent pl-4">
+            {request.parsed.rawText}
+          </blockquote>
+          <dl className="credits mt-6 border-t border-border pt-5">
+            <dt>{tr("name")}</dt>
+            <dd>{request.requesterName}</dd>
+            <dt>{tr("urgency")}</dt>
+            <dd>{tLocal(URGENCY_META[request.parsed.urgency], locale)}</dd>
+            {district && (
+              <>
+                <dt>{t("district")}</dt>
+                <dd>{district}</dd>
+              </>
+            )}
+          </dl>
+          {assigned && (
+            <p className="mt-5 font-bold text-primary">
+              {tr("acceptedWith", { name: assigned.name })}
+            </p>
+          )}
+        </aside>
+
+        <section className="space-y-3">
+          <h2 className="text-lg font-semibold">{tr("matches")}</h2>
+          {matches.length === 0 && <EmptyState title={tr("noMatches")} />}
+          {matches.map((m) => (
+            <article key={m.volunteer.id} className="rounded-[16px] border border-border bg-card p-5">
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="text-lg font-semibold">
+                  {m.volunteer.name}
+                  {m.volunteer.verified && (
+                    <BadgeCheck
+                      className="ml-1.5 inline size-5 align-[-4px] text-primary"
+                      aria-label={tr("verified")}
+                    />
+                  )}
+                </h3>
+                <span className="font-display text-2xl font-semibold tabular-nums text-primary">
+                  {Math.round(m.score * 100)}%
+                </span>
+              </div>
+              <p className="mt-3 border-l-2 border-accent pl-4 text-sm">
+                {tLocal(m.explanation, locale)}
+              </p>
+              <ScoreBars reasons={m.reasons} />
+            </article>
+          ))}
+          <Link href="/request" className="btn btn-primary mt-3">
+            {t("emptyCta")}
+          </Link>
+        </section>
+      </div>
+    </>
   );
 }

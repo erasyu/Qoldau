@@ -1,37 +1,43 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 
 export function ProofQr({ url }: { url: string }) {
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
+  const t = useTranslations("request");
+  const [result, setResult] = useState<{ url: string; data: string | null } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     QRCode.toDataURL(url, {
-      width: 240,
+      width: 480,
       margin: 1,
       color: { dark: "#12201a", light: "#ffffff" },
-    }).then((d) => {
-      if (!cancelled) setDataUrl(d);
-    });
+    }).then(
+      (data) => !cancelled && setResult({ url, data }),
+      () => !cancelled && setResult({ url, data: null }),
+    );
     return () => {
       cancelled = true;
     };
   }, [url]);
 
-  if (!dataUrl) {
-    return <div className="mx-auto size-[240px] animate-pulse rounded-[8px] bg-muted" />;
+  if (result?.url !== url) {
+    return <div className="skeleton mx-auto size-[240px]" />;
+  }
+  if (!result.data) {
+    return <p role="alert" className="text-center text-sm text-destructive">{t("proofFailed")}</p>;
   }
 
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={dataUrl}
-      alt="Verification QR"
+      src={result.data}
+      alt={t("proofAlt")}
       width={240}
       height={240}
-      className="mx-auto rounded-[8px] border border-border bg-white p-2"
+      className="animate-rise mx-auto rounded-[10px] border border-border bg-white p-2"
     />
   );
 }

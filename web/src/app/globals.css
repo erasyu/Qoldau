@@ -5,8 +5,10 @@
   --foreground: #12201a;
   --primary: #0f5c45;
   --primary-foreground: #f4f7f5;
+  --forest-deep: #07291f;
   --accent: #c9781a;
   --accent-foreground: #1a1208;
+  --accent-ink: #8a4f0c;
   --muted: #e4ebe6;
   --muted-foreground: #4a5c54;
   --card: #ffffff;
@@ -17,6 +19,7 @@
   --radius-panel: 16px;
   --shadow-panel: 0 12px 40px rgba(18, 32, 26, 0.08);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 64px;
 }
 
 @theme inline {
@@ -24,8 +27,10 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-forest-deep: var(--forest-deep);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
@@ -36,58 +41,179 @@
   --font-display: var(--font-unbounded);
 }
 
-/* Light-first civic trust. Dark optional later via [data-theme="dark"]. */
+/* Light-first civic trust. Forest surfaces mark "evening" and finale moments. */
 
-* {
-  border-color: var(--border);
-}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-manrope), system-ui, sans-serif;
-  line-height: 1.55;
-}
-
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-unbounded), var(--font-manrope), sans-serif;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-::selection {
-  background: color-mix(in oklab, var(--primary) 28%, transparent);
-}
-
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-unbounded), var(--font-manrope), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 32%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-control);
+    border: 1px solid transparent;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+    transition:
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #0b4a37;
+  }
+  .btn-ghost {
+    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    color: var(--foreground);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--primary) 8%, transparent);
+  }
+  .btn-light {
+    background: var(--background);
+    color: var(--forest-deep);
+  }
+  .btn-light:hover {
+    background: #fff;
+  }
+  .btn-outline-light {
+    border-color: color-mix(in oklab, #fff 45%, transparent);
+    color: #fff;
+  }
+  .btn-outline-light:hover {
+    background: color-mix(in oklab, #fff 12%, transparent);
+  }
+  /* amber is reserved for urgency and the jury shortcut */
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: #dd8b2a;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 11px 14px;
+    font-size: 16px;
+    transition: border-color 150ms var(--ease-out);
+  }
+  .field:hover {
+    border-color: var(--muted-foreground);
+  }
+  .field:focus {
+    border-color: var(--primary);
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+
+  .panel {
+    border-radius: var(--radius-panel);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 24px;
+    }
+  }
+
+  /* role / value pairs set like film credits */
+  .credits {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 8px;
+    align-items: baseline;
+  }
+  .credits dt {
+    text-align: right;
+    font-size: 13px;
+    opacity: 0.72;
+  }
+  .credits dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ---------- motion ---------- */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -98,32 +224,131 @@ h3,
 .animate-rise {
   animation: rise 0.55s var(--ease-out) both;
 }
-
 .animate-rise-delay-1 {
-  animation-delay: 80ms;
+  animation-delay: 120ms;
 }
 .animate-rise-delay-2 {
-  animation-delay: 160ms;
+  animation-delay: 260ms;
 }
 .animate-rise-delay-3 {
-  animation-delay: 240ms;
+  animation-delay: 380ms;
 }
 
-.hero-atmosphere {
-  background:
-    radial-gradient(
-      120% 80% at 80% -10%,
-      color-mix(in oklab, var(--primary) 18%, transparent),
-      transparent 55%
-    ),
-    radial-gradient(
-      90% 60% at 10% 110%,
-      color-mix(in oklab, var(--accent) 14%, transparent),
-      transparent 50%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--muted) 55%, var(--background)),
-      var(--background) 70%
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.animate-grow-x {
+  transform-origin: left;
+  animation: grow-x 0.7s var(--ease-out) both;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+.animate-stamp {
+  animation: stamp 0.4s var(--ease-out) both;
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: 0.45;
+  }
+}
+.skeleton {
+  border-radius: 8px;
+  background: var(--muted);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ---------- landing film ---------- */
+
+.film {
+  position: relative;
+  margin-top: calc(var(--header-h) * -1);
+}
+.film-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  --sky-top: #c3dcda;
+  --sky-low: #eef5f1;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-low) 62%, var(--sky-low) 100%);
+}
+.film-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+.film-canvas[data-ready="true"] {
+  opacity: 1;
+}
+/* legibility wash behind the text column */
+.film-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sky-low) 88%, transparent) 0%,
+    color-mix(in srgb, var(--sky-low) 62%, transparent) 30%,
+    transparent 52%
+  );
+}
+/* at dawn the sky is already calm: only a soft pool behind the words */
+.film-stage[data-shot="0"] .film-scrim {
+  background: radial-gradient(
+    58% 62% at 14% 44%,
+    color-mix(in srgb, var(--sky-low) 86%, transparent) 0%,
+    color-mix(in srgb, var(--sky-low) 55%, transparent) 55%,
+    transparent 100%
+  );
+}
+@media (max-width: 767px) {
+  .film-scrim {
+    background: linear-gradient(
+      0deg,
+      var(--sky-low) 0%,
+      color-mix(in srgb, var(--sky-low) 92%, transparent) 36%,
+      transparent 56%
     );
+  }
+  .film-stage[data-shot="0"] .film-scrim {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sky-top) 70%, transparent) 0%,
+      color-mix(in srgb, var(--sky-low) 55%, transparent) 40%,
+      transparent 64%
+    );
+  }
+}
+.film-track {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
