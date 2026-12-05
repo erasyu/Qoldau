@@ -85,21 +85,46 @@ function buildSummary(
   };
 }
 
+/** Map free-form LLM time phrases onto volunteer availability keys. */
+function normalizeTimeWindow(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const lower = value.toLowerCase();
+  if (/tomorrow_morning|завтра утр|ертең таң|yarın sabah/.test(lower)) {
+    return "tomorrow_morning";
+  }
+  if (/tomorrow|завтра|ертең|yarın/.test(lower)) return "tomorrow";
+  if (/weekend|выходн|демалыс|hafta sonu/.test(lower)) return "weekend_day";
+  if (/evening|вечер|кеш|akşam/.test(lower)) return "weekday_evening";
+  if (/morning|утр|таң|sabah|day|день|күн/.test(lower)) return "weekday_day";
+  if (
+    [
+      "weekday_day",
+      "weekday_evening",
+      "weekend_day",
+      "weekend_evening",
+      "tomorrow",
+      "tomorrow_morning",
+    ].includes(value)
+  ) {
+    return value;
+  }
+  return value;
+}
+
 function mergeParsed(
   parsed: Partial<ParsedRequest>,
   rawText: string,
   source: ParsedRequest["source"],
 ): ParsedRequest {
   const fallback = parseRequestRuleBased(rawText);
+  const timeRaw =
+    parsed.timeWindow === undefined ? fallback.timeWindow : parsed.timeWindow;
   return {
     category: parsed.category ?? fallback.category,
     urgency: parsed.urgency ?? fallback.urgency,
     district:
       parsed.district === undefined ? fallback.district : parsed.district,
-    timeWindow:
-      parsed.timeWindow === undefined
-        ? fallback.timeWindow
-        : parsed.timeWindow,
+    timeWindow: normalizeTimeWindow(timeRaw) ?? fallback.timeWindow,
     summary: parsed.summary ?? fallback.summary,
     rawText,
     confidence: parsed.confidence ?? 0.9,

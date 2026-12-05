@@ -46,6 +46,9 @@ export function SiteHeader() {
           <Link href="/admin" className="hover:text-foreground transition-colors">
             {t("admin")}
           </Link>
+          <Link href="/report" className="hover:text-foreground transition-colors">
+            {t("report")}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-3">

@@ -254,6 +254,12 @@ export function RequestForm() {
           </section>
         )}
 
+        {parsed && matches.length === 0 && (
+          <p className="rounded-[12px] border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
+            {t("noMatches")}
+          </p>
+        )}
+
         {matches.length > 0 && (
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold">{t("matches")}</h2>

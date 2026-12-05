@@ -10,7 +10,29 @@
     "people": "Volunteers",
     "how": "How it works",
     "jury": "For judges",
-    "admin": "Admin"
+    "admin": "Admin",
+    "report": "Report"
+  },
+  "report": {
+    "title": "Work report",
+    "lead": "Case 4 · Qoldau. Scan the QR — GitHub report or this local page.",
+    "qrGithub": "QR → GitHub report",
+    "qrLocal": "QR → this page (localhost)",
+    "doneTitle": "Shipped",
+    "d1": "Web RU/KK/EN/TR + Demo Mode + full Invite→Done cycle",
+    "d2": "AI parse (Groq) + explainable match + score bars",
+    "d3": "Telegram bot with allowlist and roles admin panel",
+    "d4": "Urgent board, volunteer network, Almaty/QyzPU seed",
+    "d5": "start.bat / stop.bat — site and bot together",
+    "d6": "Ethics 103 + jury page + this report",
+    "ethicsTitle": "Ethics",
+    "ethicsBody": "Critical medical emergencies — call 103. Qoldau is for everyday help (ride, groceries, setup, accompany), not an ambulance replacement.",
+    "riskTitle": "Risks handled",
+    "r1": "Groq down → local rule parser",
+    "r2": "Random TG users → contact allowlist",
+    "r3": "Secrets not in git; demo data on disk",
+    "r4": "Demo script locked in DEMO.md",
+    "ctaDemo": "Open Demo Mode"
   },
   "hero": {
     "brand": "Qoldau",
@@ -71,6 +93,7 @@
     "time": "Time",
     "confidence": "Confidence",
     "matches": "Matching volunteers",
+    "noMatches": "No matching volunteers yet. Add people to the network or refine district/time.",
     "why": "Why this person",
     "accept": "Invite",
     "accepted": "Invite accepted",
@@ -162,7 +185,7 @@
     "demo4": "Switch to TR for mentors from Turkey",
     "cta": "Launch Demo Mode",
     "ethicsTitle": "Ethics and trust",
-    "ethicsBody": "Matches are transparent. Urgent first. Critical medical cases go to 103 services, not volunteers alone. Verification and statuses reduce random matches.",
+    "ethicsBody": "Critical condition (heart attack, loss of consciousness, etc.) — call 103 immediately, do not wait for a volunteer. Qoldau is everyday nearby help. Matches are transparent; urgent first; statuses and verification reduce random matches.",
     "nextTitle": "After the hackathon",
     "nextBody": "Pilot with QyzPU volunteer club + Almaty NGOs, district Telegram channels, Supabase free instead of memory store, post-help ratings."
   }

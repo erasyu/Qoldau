@@ -10,7 +10,29 @@
     "people": "Gönüllüler",
     "how": "Nasıl çalışır",
     "jury": "Jüri için",
-    "admin": "Yönetim"
+    "admin": "Yönetim",
+    "report": "Rapor"
+  },
+  "report": {
+    "title": "Çalışma raporu",
+    "lead": "Vaka 4 · Qoldau. QR tarayın — GitHub raporu veya bu yerel sayfa.",
+    "qrGithub": "QR → GitHub raporu",
+    "qrLocal": "QR → bu sayfa (localhost)",
+    "doneTitle": "Tamamlananlar",
+    "d1": "Web RU/KK/EN/TR + Demo Mode + tam Invite→Done döngüsü",
+    "d2": "AI parse (Groq) + açıklanabilir eşleşme + score bars",
+    "d3": "Allowlist’li Telegram botu ve rol yönetim paneli",
+    "d4": "Acil panosu, gönüllü ağı, Almatı/QyzPU seed",
+    "d5": "start.bat / stop.bat — site ve bot birlikte",
+    "d6": "Etik 103 + jüri sayfası + bu rapor",
+    "ethicsTitle": "Etik",
+    "ethicsBody": "Kritik sağlık durumu — 103 arayın. Qoldau günlük yardım içindir (götürmek, almak, kurmak, eşlik), ambulans yerine geçmez.",
+    "riskTitle": "Riskler kapatıldı",
+    "r1": "Groq yok → yerel rule-parser",
+    "r2": "Yabancı TG → kişi allowlist",
+    "r3": "Gizler git’te değil; demo veri diskte",
+    "r4": "Demo senaryosu DEMO.md’de",
+    "ctaDemo": "Demo Mode aç"
   },
   "hero": {
     "brand": "Qoldau",
@@ -71,6 +93,7 @@
     "time": "Zaman",
     "confidence": "Güven",
     "matches": "Uygun gönüllüler",
+    "noMatches": "Henüz uygun gönüllü yok. Ağa kişi ekleyin veya semt/zamanı netleştirin.",
     "why": "Neden bu kişi",
     "accept": "Davet et",
     "accepted": "Davet kabul edildi",
@@ -162,7 +185,7 @@
     "demo4": "Türkiye’den mentorlar için TR",
     "cta": "Demo Mode başlat",
     "ethicsTitle": "Etik ve güven",
-    "ethicsBody": "Eşleşmeler şeffaf. Acil önce. Kritik tıbbi durumlar 103’e. Doğrulama ve durumlar rastgele eşleşmeyi azaltır.",
+    "ethicsBody": "Kritik durum (kalp krizi, bayılma vb.) — hemen 103, gönüllüyü beklemeyin. Qoldau yakındaki günlük yardımdır. Eşleşmeler şeffaf; acil önce; durumlar ve doğrulama rastgele eşleşmeyi azaltır.",
     "nextTitle": "Hackathon sonrası",
     "nextBody": "QyzPU gönüllü kulübü + Almatı STK pilotu, semt Telegram, Supabase free, yardım sonrası puan."
   }
