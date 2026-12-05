@@ -27,3 +27,8 @@ Thumbs.db
 # misc
 web/tsconfig.tsbuildinfo
 web/next-env.d.ts
+
+# pitch build intermediates
+pitch/src/.build/
+pitch/src/stills/_frame*.jpg
+pitch/src/stills/_f*.jpg

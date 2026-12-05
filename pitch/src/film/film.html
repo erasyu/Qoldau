@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Qoldau film</title>
+<link rel="stylesheet" href="../fonts.css">
+<script type="importmap">
+{ "imports": { "three": "/web/node_modules/three/build/three.module.js", "three/addons/": "/web/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #04140f; }
+  #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  #ui { position: absolute; inset: 0; font-family: Manrope, sans-serif; color: #f4f7f5; }
+  #ui > div { position: absolute; }
+  h1, h2, p { margin: 0; }
+
+  .shade { inset: 0; }
+  .shade.left { background: linear-gradient(90deg, #03110f 0%, rgba(3,17,15,.85) 30%, rgba(3,17,15,0) 58%); }
+  .shade.all { background: #03140f; }
+  .vignette { inset: 0; background: radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(2,14,10,.55) 100%); }
+  .fade { inset: 0; }
+
+  .chat { left: 100px; top: 0; width: 820px; height: 1080px; }
+  .msg { position: absolute; left: 0; top: 0; width: 810px; box-sizing: border-box; padding: 18px 28px; border-radius: 26px 26px 26px 8px;
+         background: rgba(226,238,236,.93); color: #12201a; }
+  .msg b { display: block; font-size: 22px; font-weight: 700; color: #4a6a70; }
+  .msg span { font-size: 34px; line-height: 1.25; font-weight: 500; }
+  .msg.urgent { background: #fff; box-shadow: inset 8px 0 0 #c9781a; }
+  .msg.urgent b { color: #8a4f0c; }
+  .alone { left: 120px; top: 420px; width: 800px; font: 600 62px/1.22 Unbounded, sans-serif; letter-spacing: -.02em; text-shadow: 0 4px 30px rgba(0,0,0,.6); }
+
+  .brand { left: 0; right: 0; top: 120px; text-align: center; font: 700 132px/1 Unbounded, sans-serif; letter-spacing: -.03em; }
+  .sentence { left: 210px; right: 210px; top: 380px; text-align: center; font: 600 60px/1.55 Manrope, sans-serif; }
+  .sentence i { font-style: normal; }
+  .sentence .mark { position: static; border-radius: 10px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 2px 0; }
+  .sentence .mark.on { background: rgba(232,171,79,.22); box-shadow: inset 0 -5px 0 #e8ab4f; color: #ffd9a0; }
+  .slots { left: 150px; right: 150px; top: 720px; display: flex; gap: 40px; }
+  .slot { flex: 1; border-top: 4px solid #e8ab4f; padding-top: 22px; }
+  .slot small { display: block; font-size: 30px; color: #b9d3c8; }
+  .slot strong { display: block; margin-top: 10px; font: 600 40px/1.2 Unbounded, sans-serif; letter-spacing: -.02em; }
+  .slot.urgency strong { color: #ffc46e; }
+
+  .scene-title { left: 110px; bottom: 96px; text-shadow: 0 2px 26px rgba(0,0,0,.45); }
+  .scene-title time { display: block; font: 300 108px/1 Unbounded, sans-serif; }
+  .scene-title h2 { margin-top: 14px; font: 600 62px/1.15 Unbounded, sans-serif; letter-spacing: -.02em; max-width: 1100px; }
+  .scene-title.light { color: #072a1f; text-shadow: 0 0 30px rgba(244,247,245,.95), 0 0 12px rgba(244,247,245,.9); }
+
+  .caption { left: 0; right: 0; bottom: 84px; text-align: center; font: 600 52px Unbounded, sans-serif; text-shadow: 0 3px 24px rgba(0,0,0,.7); }
+  .caption.done { color: #fff; font-size: 66px; }
+
+  .end { left: 0; right: 0; top: 236px; text-align: center; text-shadow: 0 6px 40px rgba(0,0,0,.65); }
+  .end h1 { font: 700 220px/1 Unbounded, sans-serif; letter-spacing: -.035em; }
+  .end p { margin: 38px 0 70px; font: 400 58px/1.25 Unbounded, sans-serif; color: #ffd9a0; }
+  .end small { display: block; font-size: 34px; font-weight: 600; line-height: 1.6; color: #cfe6da; }
+</style>
+</head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<div id="ui"></div>
+<script type="module" src="film.js"></script>
+</body>
+</html>

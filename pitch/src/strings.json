@@ -1,0 +1,202 @@
+{
+  "ru": {
+    "film": {
+      "chat": [
+        ["Продаю диван, самовывоз", "Двор 12"],
+        ["Всем доброе утро!", "Салтанат"],
+        ["Кто потерял варежку у подъезда?", "Ербол"],
+        ["Скидки на зимнюю резину", "Реклама"],
+        ["Отключат воду до 18:00", "Старший по дому"],
+        ["Собираем на подарок учителю", "Родком 3Б"],
+        ["Отдам котят в добрые руки", "Дана"]
+      ],
+      "need": ["Кто свозит бабушку к врачу завтра утром? Очень срочно", "Айгуль"],
+      "alone": "Бабушке нужен врач. Ответа нет.",
+      "sentence": "Нужен кто-то {time} в {district} {category}, {urgency}",
+      "parts": { "time": "завтра утром", "district": "Алатау", "category": "свозить бабушку к врачу", "urgency": "срочно" },
+      "slots": { "category": ["Тип", "Транспорт"], "urgency": ["Срочность", "Срочно"], "district": ["Район", "Алатау"], "time": ["Время", "Завтра утром"] },
+      "scenes": ["Бабушке к врачу", "Продукты соседке", "Телефон и eGov", "Урок и перевод"],
+      "scan": "Волонтёр сканирует QR",
+      "verified": "Помощь подтверждена",
+      "slogan": "Помощь находит нужные руки"
+    },
+    "deck": {
+      "s1": {
+        "title": "Помощь тонет в чатах",
+        "body": "Алматы, ҚызПУ: бабушке завтра нужен врач, а волонтёр рядом об этом не знает.",
+        "chat": ["Кто свозит бабушку к врачу завтра утром?", "Продаю диван, самовывоз", "Всем доброе утро!"],
+        "notes": "Запросы о помощи тонут в WhatsApp и Instagram. Бабушке нужен врач завтра утром в Алатау, а волонтёр с машиной живёт рядом и об этом не знает."
+      },
+      "s2": {
+        "title": "Напишите как есть. Найдётся нужный человек",
+        "chain": ["свободный текст", "AI-слоты", "подбор с объяснением"],
+        "notes": "Qoldau берёт обычную фразу, AI разбирает её на тип, срочность, район и время и подбирает волонтёра. И главное: объясняет, почему именно этот человек."
+      },
+      "s3": {
+        "title": "От одной фразы до подтверждённой помощи",
+        "steps": ["Разбор текста", "Подбор людей", "Приглашение", "Помощь идёт", "QR у клиента", "Волонтёр сканирует", "Готово"],
+        "langs": "Русский, қазақша, English, Türkçe",
+        "notes": "Разбор, подбор, приглашение, помощь в работе. В конце клиент показывает QR, волонтёр сканирует, и помощь закрыта. Весь путь работает на четырёх языках."
+      },
+      "s4": {
+        "slogan": "Помощь находит нужные руки",
+        "lines": [
+          ["Этика", "Критический случай: сначала 103"],
+          ["Дальше", "Пилот с волонтёрами ҚызПУ и НКО"],
+          ["Метрика", "Время от запроса до согласия волонтёра"]
+        ],
+        "notes": "Критический случай: сначала 103, мы не заменяем скорую. Дальше пилот с волонтёрским клубом ҚызПУ и НКО. Меряем время от запроса до согласия волонтёра."
+      }
+    }
+  },
+  "kk": {
+    "film": {
+      "chat": [
+        ["Диван сатамын, өзіңіз алып кетесіз", "Аула 12"],
+        ["Қайырлы таң!", "Салтанат"],
+        ["Подъезд жанында қолғап қалдырған кім?", "Ербол"],
+        ["Қысқы дөңгелекке жеңілдік", "Жарнама"],
+        ["Су 18:00-ге дейін өшіріледі", "Үй ағасы"],
+        ["Мұғалімге сыйлық жинап жатырмыз", "3Б ата-аналары"],
+        ["Мысықтың балаларын тегін беремін", "Дана"]
+      ],
+      "need": ["Ертең таңертең әжемді дәрігерге кім апарады? Өте шұғыл", "Айгүл"],
+      "alone": "Әжеге дәрігер керек. Жауап жоқ.",
+      "sentence": "{time} {district} {category} керек, {urgency}",
+      "parts": { "time": "Ертең таңертең", "district": "Алатауда", "category": "әжемді дәрігерге апару", "urgency": "шұғыл" },
+      "slots": { "category": ["Түрі", "Көлік"], "urgency": ["Шұғылдық", "Шұғыл"], "district": ["Аудан", "Алатау"], "time": ["Уақыт", "Ертең таңертең"] },
+      "scenes": ["Әжені дәрігерге", "Көрші апаға азық-түлік", "Телефон мен eGov", "Сабақ пен аударма"],
+      "scan": "Ерікті QR-кодты сканерлейді",
+      "verified": "Көмек расталды",
+      "slogan": "Көмек керекті қолды табады"
+    },
+    "deck": {
+      "s1": {
+        "title": "Көмек чаттарда батып кетеді",
+        "body": "Алматы, ҚызПУ: әжеге ертең дәрігер керек, ал жақын жердегі ерікті мұны білмейді.",
+        "chat": ["Ертең таңертең әжемді дәрігерге кім апарады?", "Диван сатамын", "Қайырлы таң!"],
+        "notes": "Көмек сұраулары WhatsApp пен Instagram-да жоғалып кетеді. Алатаудағы әжеге ертең таңертең дәрігер керек, ал көлігі бар ерікті жақын тұрса да білмейді."
+      },
+      "s2": {
+        "title": "Өз сөзіңізбен жазыңыз. Керек адам табылады",
+        "chain": ["еркін мәтін", "AI-слоттар", "түсіндірмелі таңдау"],
+        "notes": "Qoldau қарапайым сөйлемді алады, AI оны түрі, шұғылдығы, ауданы және уақыты бойынша талдап, ерікті таңдайды. Ең бастысы: неге дәл осы адам екенін түсіндіреді."
+      },
+      "s3": {
+        "title": "Бір сөйлемнен расталған көмекке дейін",
+        "steps": ["Мәтінді талдау", "Адам таңдау", "Шақыру", "Көмек жүріп жатыр", "Клиентте QR", "Ерікті сканерлейді", "Дайын"],
+        "langs": "Русский, қазақша, English, Türkçe",
+        "notes": "Талдау, таңдау, шақыру, көмек. Соңында клиент QR көрсетеді, ерікті сканерлейді, сұрау жабылады. Бүкіл жол төрт тілде жұмыс істейді."
+      },
+      "s4": {
+        "slogan": "Көмек керекті қолды табады",
+        "lines": [
+          ["Этика", "Өмірге қауіп төнсе: алдымен 103"],
+          ["Келесі қадам", "ҚызПУ еріктілерімен және ҮЕҰ-мен пилот"],
+          ["Көрсеткіш", "Сұраудан еріктінің келісуіне дейінгі уақыт"]
+        ],
+        "notes": "Өмірге қауіп төнсе, алдымен 103: біз жедел жәрдемді алмастырмаймыз. Келесі қадам: ҚызПУ ерікті клубымен және ҮЕҰ-мен пилот. Сұраудан келісуге дейінгі уақытты өлшейміз."
+      }
+    }
+  },
+  "en": {
+    "film": {
+      "chat": [
+        ["Selling a sofa, pick-up only", "Courtyard 12"],
+        ["Good morning everyone!", "Saltanat"],
+        ["Who lost a mitten by the door?", "Yerbol"],
+        ["Winter tyres on sale", "Ad"],
+        ["Water off until 6 pm", "Building manager"],
+        ["Collecting for the teacher's gift", "Class 3B parents"],
+        ["Kittens, free to a good home", "Dana"]
+      ],
+      "need": ["Who can take grandma to the doctor tomorrow morning? Very urgent", "Aigul"],
+      "alone": "Grandma needs a doctor. No reply.",
+      "sentence": "Need someone to {category} in {district} {time}, {urgency}",
+      "parts": { "time": "tomorrow morning", "district": "Alatau", "category": "take grandma to the doctor", "urgency": "urgent" },
+      "slots": { "category": ["Type", "Transport"], "urgency": ["Urgency", "Urgent"], "district": ["District", "Alatau"], "time": ["Time", "Tomorrow morning"] },
+      "scenes": ["Grandma sees the doctor", "Groceries for a neighbour", "Phone and eGov", "A lesson and a translation"],
+      "scan": "The volunteer scans the QR",
+      "verified": "Help verified",
+      "slogan": "Help finds the right hands"
+    },
+    "deck": {
+      "s1": {
+        "title": "Help sinks in group chats",
+        "body": "Almaty, QyzPU: grandma needs a doctor tomorrow, and the volunteer next door never hears about it.",
+        "chat": ["Who can take grandma to the doctor tomorrow?", "Selling a sofa, pick-up only", "Good morning everyone!"],
+        "notes": "Requests for help get lost in WhatsApp and Instagram. A grandmother in Alatau needs a doctor tomorrow morning, and a volunteer with a car lives nearby and has no idea."
+      },
+      "s2": {
+        "title": "Say it your way. The right person turns up",
+        "chain": ["free text", "AI slots", "explainable match"],
+        "notes": "Qoldau takes an ordinary sentence. AI splits it into type, urgency, district and time, then matches a volunteer. Most importantly, it explains why this person."
+      },
+      "s3": {
+        "title": "From one sentence to verified help",
+        "steps": ["Parse the text", "Match people", "Invite", "In progress", "QR on the client's phone", "Volunteer scans", "Done"],
+        "langs": "Русский, қазақша, English, Türkçe",
+        "notes": "Parse, match, invite, in progress. At the end the client shows a QR, the volunteer scans it and the request is closed. The whole path works in four languages."
+      },
+      "s4": {
+        "slogan": "Help finds the right hands",
+        "lines": [
+          ["Ethics", "A critical case: call 103 first"],
+          ["Next", "A pilot with QyzPU volunteers and an NGO"],
+          ["Metric", "Time from request to a volunteer's yes"]
+        ],
+        "notes": "In a critical case, call 103 first: we do not replace an ambulance. Next, a pilot with the QyzPU volunteer club and an NGO. We measure time from request to accept."
+      }
+    }
+  },
+  "tr": {
+    "film": {
+      "chat": [
+        ["Koltuk satılık, kendiniz alın", "Avlu 12"],
+        ["Herkese günaydın!", "Saltanat"],
+        ["Kapının önünde eldiven kimin?", "Yerbol"],
+        ["Kış lastiğinde indirim", "Reklam"],
+        ["Sular 18:00'e kadar kesik", "Apartman yöneticisi"],
+        ["Öğretmene hediye için topluyoruz", "3B velileri"],
+        ["Yavru kediler sahiplendirilecek", "Dana"]
+      ],
+      "need": ["Yarın sabah büyükannemi doktora kim götürür? Çok acil", "Aygül"],
+      "alone": "Büyükanneye doktor lazım. Cevap yok.",
+      "sentence": "{time} {district} {category} biri lazım, {urgency}",
+      "parts": { "time": "Yarın sabah", "district": "Alatau'da", "category": "büyükannemi doktora götürecek", "urgency": "acil" },
+      "slots": { "category": ["Tür", "Ulaşım"], "urgency": ["Aciliyet", "Acil"], "district": ["Semt", "Alatau"], "time": ["Zaman", "Yarın sabah"] },
+      "scenes": ["Büyükanne doktora", "Komşuya alışveriş", "Telefon ve eGov", "Ders ve çeviri"],
+      "scan": "Gönüllü QR kodu okutuyor",
+      "verified": "Yardım doğrulandı",
+      "slogan": "Yardım doğru ellere ulaşır"
+    },
+    "deck": {
+      "s1": {
+        "title": "Yardım sohbetlerde kayboluyor",
+        "body": "Almatı, QyzPU: büyükanneye yarın doktor lazım, yakındaki gönüllünün haberi yok.",
+        "chat": ["Büyükannemi yarın doktora kim götürür?", "Koltuk satılık", "Herkese günaydın!"],
+        "notes": "Yardım istekleri WhatsApp ve Instagram'da kayboluyor. Alatau'daki bir büyükanneye yarın sabah doktor lazım, arabası olan gönüllü yakında oturuyor ama haberi yok."
+      },
+      "s2": {
+        "title": "İçinizden geldiği gibi yazın. Doğru kişi bulunur",
+        "chain": ["serbest metin", "AI alanları", "açıklanabilir eşleşme"],
+        "notes": "Qoldau sıradan bir cümleyi alır. Yapay zekâ onu tür, aciliyet, semt ve zamana ayırır, gönüllüyü eşleştirir. En önemlisi: neden bu kişi olduğunu açıklar."
+      },
+      "s3": {
+        "title": "Tek cümleden doğrulanmış yardıma",
+        "steps": ["Metni çözümle", "Kişi eşleştir", "Davet", "Yardım sürüyor", "Müşteride QR", "Gönüllü okutur", "Tamam"],
+        "langs": "Русский, қазақша, English, Türkçe",
+        "notes": "Çözümleme, eşleştirme, davet, yardım. Sonunda müşteri QR gösterir, gönüllü okutur ve istek kapanır. Bütün yol dört dilde çalışıyor."
+      },
+      "s4": {
+        "slogan": "Yardım doğru ellere ulaşır",
+        "lines": [
+          ["Etik", "Hayati durumda önce 103"],
+          ["Sırada", "QyzPU gönüllüleri ve bir STK ile pilot"],
+          ["Ölçüt", "İstekten gönüllünün kabulüne geçen süre"]
+        ],
+        "notes": "Hayati durumda önce 103: ambulansın yerini tutmuyoruz. Sırada QyzPU gönüllü kulübü ve bir STK ile pilot var. İstekten kabule geçen süreyi ölçeceğiz."
+      }
+    }
+  }
+}
