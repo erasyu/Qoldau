@@ -9,7 +9,8 @@
     "board": "Сұраныстар",
     "people": "Еріктілер",
     "how": "Қалай жұмыс істейді",
-    "jury": "Қазыларға"
+    "jury": "Қазыларға",
+    "admin": "Админ"
   },
   "hero": {
     "brand": "Qoldau",
@@ -122,6 +123,28 @@
     "loading": "Жүктелуде…",
     "error": "Қате шықты. Қайта көріңіз.",
     "back": "Артқа"
+  },
+  "admin": {
+    "title": "Админ · рөлдер мен қолжетімділік",
+    "subtitle": "Жоба контактілері және Telegram allowlist. @Erasyu — иесі.",
+    "loginHint": "Админ PIN енгізіңіз (жергілікті әдепкі: qoldau).",
+    "pin": "PIN",
+    "enter": "Кіру",
+    "badPin": "PIN қате",
+    "error": "Жүктеу қатесі",
+    "addTitle": "Контакт қосу",
+    "name": "Аты",
+    "telegram": "Telegram",
+    "role": "Рөл",
+    "tgAllowed": "Telegram-ботты рұқсат ету",
+    "note": "Жазба",
+    "add": "Қосу",
+    "addFail": "Қосылмады (бар немесе қате)",
+    "listTitle": "Контактілер",
+    "tgOn": "TG қосулы",
+    "tgOff": "TG өшірулі",
+    "remove": "Жою",
+    "keepOwner": "@Erasyu жоюға болмайды"
   },
   "jury": {
     "title": "Қазылар мен менторларға",

@@ -9,7 +9,8 @@
     "board": "Request board",
     "people": "Volunteers",
     "how": "How it works",
-    "jury": "For judges"
+    "jury": "For judges",
+    "admin": "Admin"
   },
   "hero": {
     "brand": "Qoldau",
@@ -122,6 +123,28 @@
     "loading": "Loading…",
     "error": "Something went wrong. Try again.",
     "back": "Back"
+  },
+  "admin": {
+    "title": "Admin · roles & access",
+    "subtitle": "Project contacts and Telegram allowlist. @Erasyu is owner.",
+    "loginHint": "Enter admin PIN (local default: qoldau).",
+    "pin": "PIN",
+    "enter": "Sign in",
+    "badPin": "Wrong PIN",
+    "error": "Load error",
+    "addTitle": "Add contact",
+    "name": "Name",
+    "telegram": "Telegram",
+    "role": "Role",
+    "tgAllowed": "Allow Telegram bot",
+    "note": "Note",
+    "add": "Add",
+    "addFail": "Could not add (exists or error)",
+    "listTitle": "Contacts",
+    "tgOn": "TG on",
+    "tgOff": "TG off",
+    "remove": "Remove",
+    "keepOwner": "Cannot remove @Erasyu"
   },
   "jury": {
     "title": "For judges and mentors",

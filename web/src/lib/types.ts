@@ -86,3 +86,23 @@ export interface MatchResult {
   reasons: MatchReason[];
   explanation: LocalizedString;
 }
+
+/** Project access roles (Telegram allowlist + admin panel). */
+export type ProjectRole =
+  | "admin"
+  | "operator"
+  | "volunteer"
+  | "requester"
+  | "designer"
+  | "mentor";
+
+export interface ProjectContact {
+  id: string;
+  name: string;
+  telegram: string; // without @, normalized lowercase
+  role: ProjectRole;
+  /** Can talk to the Telegram bot */
+  telegramAllowed: boolean;
+  note?: string;
+  createdAt: string;
+}

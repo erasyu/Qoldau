@@ -1,6 +1,6 @@
 /**
- * Local Telegram long-polling — talks to local Next API /api/match.
- * Usage via start.bat or: node scripts/telegram-poll.mjs
+ * Local Telegram long-polling — talks to local Next API.
+ * Allowlist: only contacts with telegramAllowed in admin panel.
  */
 import { Bot } from "grammy";
 import { loadEnvLocal } from "./load-env.mjs";
@@ -16,18 +16,59 @@ if (!token) {
 const base = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 const bot = new Bot(token);
 
-bot.command("start", (ctx) =>
-  ctx.reply(
-    "Qoldau — помощь находит нужные руки.\n\n" +
-      "/help <текст> — разобрать и подобрать волонтёров\n" +
-      "/board — открыть веб-доску\n\n" +
-      `Web: ${base}/ru`,
-  ),
-);
+async function gate(ctx) {
+  const username = ctx.from?.username;
+  const res = await fetch(
+    `${base}/api/contacts?check=${encodeURIComponent(username || "")}`,
+  );
+  const data = await res.json();
+  if (data.ok) return data.contact;
+  if (data.reason === "no_username") {
+    await ctx.reply(
+      "Нужен публичный @username в Telegram, чтобы пройти allowlist Qoldau.",
+    );
+  } else if (data.reason === "blocked") {
+    await ctx.reply(
+      "Ваш аккаунт в списке, но Telegram-доступ выключен. Админ: /admin на сайте.",
+    );
+  } else {
+    await ctx.reply(
+      `Доступ закрыт. Разрешённые аккаунты добавляет админ (@Erasyu) в панели:\n${base}/ru/admin`,
+    );
+  }
+  return null;
+}
 
-bot.command("board", (ctx) => ctx.reply(`${base}/ru/board`));
+bot.command("start", async (ctx) => {
+  const contact = await gate(ctx);
+  if (!contact) return;
+  await ctx.reply(
+    `Qoldau — помощь находит нужные руки.\nРоль: ${contact.role}\n\n` +
+      `/help <текст> — разобрать и подобрать волонтёров\n` +
+      `/board — веб-доска\n` +
+      `/whoami — ваш доступ\n\n` +
+      `Web: ${base}/ru`,
+  );
+});
+
+bot.command("whoami", async (ctx) => {
+  const contact = await gate(ctx);
+  if (!contact) return;
+  await ctx.reply(
+    `${contact.name} · @${contact.telegram}\nРоль: ${contact.role}\nTelegram: ${contact.telegramAllowed ? "разрешён" : "выключен"}`,
+  );
+});
+
+bot.command("board", async (ctx) => {
+  const contact = await gate(ctx);
+  if (!contact) return;
+  await ctx.reply(`${base}/ru/board`);
+});
 
 bot.command("help", async (ctx) => {
+  const contact = await gate(ctx);
+  if (!contact) return;
+
   const text = String(ctx.match || "").trim();
   if (text.length < 8) {
     await ctx.reply(
@@ -42,10 +83,8 @@ bot.command("help", async (ctx) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         text,
-        requesterName: ctx.from?.username
-          ? `@${ctx.from.username}`
-          : ctx.from?.first_name || "Telegram",
-        contact: ctx.from?.username ? `@${ctx.from.username}` : undefined,
+        requesterName: `@${contact.telegram}`,
+        contact: `@${contact.telegram}`,
         locale: "ru",
       }),
     });

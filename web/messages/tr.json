@@ -9,7 +9,8 @@
     "board": "Talepler",
     "people": "Gönüllüler",
     "how": "Nasıl çalışır",
-    "jury": "Jüri için"
+    "jury": "Jüri için",
+    "admin": "Yönetim"
   },
   "hero": {
     "brand": "Qoldau",
@@ -122,6 +123,28 @@
     "loading": "Yükleniyor…",
     "error": "Bir şey ters gitti. Tekrar deneyin.",
     "back": "Geri"
+  },
+  "admin": {
+    "title": "Yönetim · roller ve erişim",
+    "subtitle": "Proje kişileri ve Telegram allowlist. @Erasyu sahibi.",
+    "loginHint": "Yönetici PIN girin (yerel varsayılan: qoldau).",
+    "pin": "PIN",
+    "enter": "Giriş",
+    "badPin": "Yanlış PIN",
+    "error": "Yükleme hatası",
+    "addTitle": "Kişi ekle",
+    "name": "Ad",
+    "telegram": "Telegram",
+    "role": "Rol",
+    "tgAllowed": "Telegram botuna izin",
+    "note": "Not",
+    "add": "Ekle",
+    "addFail": "Eklenemedi (var veya hata)",
+    "listTitle": "Kişiler",
+    "tgOn": "TG açık",
+    "tgOff": "TG kapalı",
+    "remove": "Sil",
+    "keepOwner": "@Erasyu silinemez"
   },
   "jury": {
     "title": "Jüri ve mentorlar için",
